@@ -1,4 +1,17 @@
-<header><a class="site-name" href="#top"><i></i>Davis</a>
+<script>
+(()=>{
+ const ids=['timer','arduino','motor','transformer','pendulum','motion','generator','solar','am','circuit']
+ const key=new URLSearchParams(location.search).get('project')
+ if(ids.includes(key)){
+  document.body.classList.add('solo')
+  document.documentElement.dataset.project=key
+ }else if(!key&&ids.includes(location.hash.slice(1))){
+  document.body.classList.add('solo')
+  location.replace('?project='+location.hash.slice(1))
+ }
+})()
+</script>
+<header><a class="site-name" href="./"><i></i>Davis</a>
 <nav class="project-nav" aria-label="Portfolio"><a href="#projects">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <div class="modes"><a class="talk" href="#contact">Get in touch　↗</a><button id="mode">Day</button><button id="prefs" aria-label="Settings" title="Settings"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h18M1 15h18"/><circle cx="6" cy="5" r="3" fill="var(--surface)"/><circle cx="14" cy="15" r="3" fill="var(--surface)"/></svg></button></div></header>
 <dialog id="panel" aria-labelledby="prefTitle"><form method="dialog"><button aria-label="Close">Close</button></form><h2 id="prefTitle">Settings</h2>

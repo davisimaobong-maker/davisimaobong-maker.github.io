@@ -163,3 +163,19 @@ html{scroll-behavior:auto}
 .path button:hover{outline:2px solid var(--accent);outline-offset:2px}
 html:has(body.solo #timer.selected){overflow-anchor:none}
 @media(min-width:901px){#inspection{min-height:calc(235px + 19vw)}}
+body.solo #film{display:none!important}
+header .site-name{flex:none;line-height:24px;min-width:76px}
+.scene.second .index{letter-spacing:.12em;text-transform:uppercase;font:600 11px system-ui;color:var(--accent)}
+.scene.second h2{font:400 min(5vw,9vh)/1 var(--serif);letter-spacing:-.04em;max-width:34vw;margin-top:16vh}
+.scene.second h2 em{color:var(--accent)}
+#reference{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(18px,4vw,52px);padding:clamp(14px,2vw,26px);border:1px solid var(--edge);border-radius:20px;background:var(--surface);align-items:center;scroll-margin-top:120px;margin-bottom:38px}
+#reference h3{font:400 clamp(30px,3vw,54px)/1.03 var(--serif);margin:12px 0}
+#reference small{font:500 12px/1.5 system-ui;color:var(--muted)}
+#reference a,.skills-group li a{color:var(--accent)}
+#reference .optic{width:100%;position:relative;overflow:hidden;border:0;padding:0;aspect-ratio:1.45;background:white;cursor:zoom-in;border-radius:12px;filter:none}
+body.solo main #reference .optic img{display:block;width:100%;height:100%;margin:0;object-fit:contain;transform-origin:var(--point,center)}
+#reference .optic[aria-pressed=true]{cursor:zoom-out}
+#reference .optic[aria-pressed=true] img{transform:scale(2)}
+.optic span{position:absolute;right:9px;bottom:9px;border-radius:24px;color:white;background:#101420db;padding:6px 13px;font:600 12px system-ui;pointer-events:none}
+#reference svg{display:block;width:100%;margin-bottom:12px}
+@media(max-width:760px){#reference{grid-template-columns:1fr}.scene.second h2{font-size:8vw;max-width:48vw;margin-top:12vh}}

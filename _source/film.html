@@ -12,7 +12,7 @@
  </div>
  <a class="scroll" href="#projects">Scroll to explore<i></i></a>
 </div>
-<div class="scene second"><div class="index">Davis Etieno<br>10 projects</div><h2>Every project starts with a question. <em>What happens if I change one thing?</em></h2><div class="picker"></div></div>
+<div class="scene second"><div class="index">01 / 03　·　My process</div><h2>Change one <em>input.</em><br>Follow the <em>signal.</em></h2><div class="picker"></div></div>
 <div class="scene third"><h2>Built on the bench.<br><em>Tested</em> in the browser.</h2><div class="prompt"><p>Change an input and follow the signal from the sensor to the output.</p><a href="?project=arduino">Explore the Arduino model <b>→</b></a></div></div>
 <div class="scene fourth"><h2><em>Motion</em> usually turns a light on. I wired mine to turn it <em>off.</em></h2><a href="?project=motion">See the control logic ↗</a></div>
 <div class="ribbon"></div>
@@ -36,7 +36,7 @@
  const tile=(d,i)=>{
  const [key,name,bg,ink,word,k]=d
  const a=document.createElement('a')
- a.href='?project='+key;a.className='poster';a.tabIndex=-1
+ a.href='?project='+key;a.hidden=true;a.className='poster';a.tabIndex=-1
  a.setAttribute('aria-label',name);a.style.setProperty('--paper',bg);a.style.setProperty('--type',ink)
  const seq=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
  const art=[
@@ -135,16 +135,6 @@
    const box=document.createElement('div');box.className='printArt';box.style.cssText='--paper:'+designs[i][2]+';--type:'+designs[i][3];box.innerHTML=art.innerHTML
    box.setAttribute('aria-hidden','true')
    if(i)preview.append(box)
-   el.addEventListener('click',e=>{
-    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||document.documentElement.dataset.quiet==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
-    e.preventDefault()
-    const bounds=preview.getBoundingClientRect(),copy=preview.cloneNode(true)
-    copy.classList.add('zoomPreview')
-    Object.assign(copy.style,{position:'fixed',left:bounds.x+'px',top:bounds.y+'px',width:bounds.width+'px',height:bounds.height+'px',zIndex:'120',pointerEvents:'none'})
-    document.body.append(copy)
-    const size=Math.min(innerWidth*.87/bounds.width,innerHeight*.82/bounds.height)
-    copy.animate([{transform:'none'},{transform:'translate('+(innerWidth/2-bounds.x-bounds.width/2)+'px,'+(innerHeight/2-bounds.y-bounds.height/2)+'px) scale('+size+')',boxShadow:'0 0 0 100vw #080913bc'}],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)',fill:'forwards'}).finished.then(()=>location.assign(el.href))
-   })
   })
   watcher.disconnect()
  }

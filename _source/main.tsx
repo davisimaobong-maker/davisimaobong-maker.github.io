@@ -60,14 +60,16 @@ function Walkthrough({id}:{id:string}){
  const steps=stories[id].steps
  const [step,setStep]=useState(0)
  return <div className="walk">
+  <Reference id={id}/>
   <div className="eyebrow">How it works · Select a stage</div>
   <div className="path">{steps.map(([name],i)=><button type="button" key={i} aria-pressed={step===i} aria-controls="explanation" onClick={()=>setStep(i)}><span>0{i+1}</span><Diagram id={id} index={i}/>{name}</button>)}</div>
   <div id="explanation" aria-live="polite"><p key={step}>{steps[step][1]}</p></div>
  </div>
 }
+const examples:Record<string,string>={"Arduino I/O":"arduino","Arduino IDE":"arduino",Sensors:"motion",Automation:"motion","Embedded systems":"arduino","555 timers":"timer","AC/DC circuit analysis":"circuit",Transformers:"transformer",Motors:"motor","Three-phase AC":"motor",Generators:"generator","Generator assembly":"generator","Solar PV":"solar","Power systems":"solar","Communication systems":"am","System modelling":"pendulum","AI circuit evaluation":"circuit"}
 function Skills(){
  return <>{skills.map(([group,items,id])=><div key={group} className="skills-group">
- <h3>{group}</h3><ul>{items.map(item=><li key={item}>{item}</li>)}</ul>
+ <h3>{group}</h3><ul>{items.map(item=><li key={item}>{examples[item]?<a href={url(examples[item])+'#reference'}>{item} ↗</a>:item}</li>)}</ul>
  <a href={url(id)}>{title(id)}　↗</a></div>)}</>
 }
 function mount(parent:Element,element:React.ReactNode,first=false){
@@ -105,7 +107,7 @@ if(current>=0){
   project.querySelector('.viz')!.append(pause)
  }
  mount(project,<Walkthrough id={selected}/>)
- if(!reduced)gsap.from(project,{opacity:.25,y:0,duration:.2,ease:'power2.out'})
+
 }else{
  createRoot(viewer).render(<Viewer/>)
  document.body.classList.add('catalog')
@@ -133,4 +135,111 @@ if(current>=0){
   }))
   requestAnimationFrame(()=>document.querySelectorAll('.tile, .bio, .skills-group').forEach(s=>observer.observe(s)))
  }
+}
+
+function references(){return {
+  "timer": [
+    "0",
+    "NE555 timer IC",
+    "The notch marks the end of the package where pin numbering begins.",
+    "Stefan506",
+    "by-sa/3.0",
+    "https://commons.wikimedia.org/wiki/File:Signetics_NE555N.JPG"
+  ],
+  "arduino": [
+    "1",
+    "Arduino Uno R3",
+    "Look for the A0–A5 inputs along the edge. The model uses A0 to sample a sensor voltage.",
+    "SparkFun Electronics",
+    "by/2.0",
+    "https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg"
+  ],
+  "motor": [
+    "2",
+    "Squirrel-cage rotor model",
+    "The bars join at the end rings. A rotating magnetic field induces current in this closed cage.",
+    "Meggar",
+    "by-sa/3.0",
+    "https://commons.wikimedia.org/wiki/File:Squirrel_cage.jpg"
+  ],
+  "transformer": [
+    "3",
+    "Toroidal transformer",
+    "Copper windings wrap around a shared ring core. The core carries magnetic flux between them.",
+    "BillC",
+    "by-sa/3.0",
+    "https://commons.wikimedia.org/wiki/File:Small_toroidal_transformer.jpg"
+  ],
+  "pendulum": [
+    "4",
+    "Foucault pendulum, Paris",
+    "The suspended bob swings beneath the dome. The simulation isolates the effect of length on swing time.",
+    "Rémih",
+    "by-sa/3.0",
+    "https://commons.wikimedia.org/wiki/File:Panth%C3%A9on_Pendule_de_Foucault2.JPG"
+  ],
+  "motion": [
+    "5",
+    "PIR motion detector",
+    "The segmented lens directs changing infrared radiation onto the detector inside.",
+    "Versatile Techno",
+    "by-sa/4.0",
+    "https://commons.wikimedia.org/wiki/File:PIR_Motion_Sensor-Sensinova_%28SN-PR11%29.png"
+  ],
+  "generator": [
+    "6",
+    "Ames AC power plant, 1891",
+    "The machinery in this historical installation drove a generator to produce alternating voltage.",
+    "Unknown",
+    "",
+    "https://commons.wikimedia.org/wiki/File:Ames_Colorado_generator_alternating_current_power_plant_1891_Gold_King_Mine.png"
+  ],
+  "solar": [
+    "7",
+    "Photovoltaic array",
+    "Each row combines panels to collect sunlight over a larger area.",
+    "NREL",
+    "",
+    "https://commons.wikimedia.org/wiki/File:NREL_Array.jpg"
+  ],
+  "am": [
+    "8",
+    "AM radio spectrum",
+    "The central carrier sits between two sidebands. Compare their spacing with the message frequency.",
+    "Mysid",
+    "",
+    "https://commons.wikimedia.org/wiki/File:AM_signal.jpg"
+  ],
+  "circuit": [
+    "9",
+    "Axial resistors",
+    "Read the bands from the end opposite the tolerance band to identify resistance.",
+    "Evan-Amos",
+    "",
+    "https://commons.wikimedia.org/wiki/File:Electronic-Axial-Lead-Resistors-Array.png"
+  ]
+} as Record<string,string[]>}
+function Reference({id}:{id:string}){
+ const [n,name,note,credit,license,source]=references()[id]
+ const [zoom,setZoom]=useState(false)
+ const ref=useRef<HTMLElement>(null)
+ useEffect(()=>{
+  if(location.hash==='#reference')ref.current?.scrollIntoView({block:'start'})
+ },[])
+ return <article id="reference" ref={ref}>
+  <button className="optic" aria-label={'Magnify '+name} aria-pressed={zoom}
+   onClick={()=>setZoom(!zoom)} onPointerMove={e=>{
+    if(!zoom||e.pointerType==='touch')return
+    const b=e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--point',((e.clientX-b.left)/b.width*100)+'% '+((e.clientY-b.top)/b.height*100)+'%')
+   }}><img alt={name} src={'./references/'+n+'.webp'}/><span>{zoom?'− Reset':'＋ Zoom'}</span></button>
+  <div><small>Visual reference · Wikimedia Commons</small><h3>{name}</h3><p>{note}</p>
+  {id==='motor'&&<svg viewBox="0 0 300 96" role="img" aria-label="Three AC phases separated by 120 degrees">
+   <path d="M8 42H292" stroke="currentColor" opacity=".4"/>
+   {['#5498ff','#c97922','#16a588'].map((color,i)=><g key={i}>
+    <polyline fill="none" stroke={color} strokeWidth="2.5" points={Array.from({length:141},(_,j)=>[10+j*2,42-31*Math.sin(2*Math.PI*(j/140-i/3))].join()).join(' ')}/>
+    <text x={12+i*98} y="92" fill="currentColor" fontSize="12">{'L'+(i+1)+' · '+i*120+'°'}</text></g>)}
+  </svg>}
+  <small><a href={source} target="_blank" rel="noreferrer">{credit} ↗</a> · {license?<a href={'https://creativecommons.org/licenses/'+license+'/'}>CC {license.replace('/',' ').toUpperCase()}</a>:'Public domain'} · Resized, WebP</small></div>
+ </article>
 }

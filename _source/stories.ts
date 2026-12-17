@@ -43,9 +43,9 @@ export const stories:Record<string,Story>={
 }
 export const skills:[string,string[],string][]=[
  ['Software & simulation',['Python','MATLAB','Simulink','System modelling','Software development'],'pendulum'],
- ['Embedded systems & control',['Arduino IDE','Sensors','Relays','Automation','Embedded systems'],'arduino'],
+ ['Embedded systems & control',['Arduino I/O','Arduino IDE','Sensors','Relays','Automation','Embedded systems'],'arduino'],
  ['Circuits & electronics',['AC/DC circuit analysis','555 timers','Breadboard & vero board','Proteus','Electrical testing','Troubleshooting'],'timer'],
- ['Power & electrical machines',['Power systems','Transformers','Motors','Generators','Solar PV','Inverters & batteries'],'solar'],
+ ['Power & electrical machines',['Power systems','Transformers','Motors','Three-phase AC','Generators','Solar PV','Inverters & batteries'],'solar'],
  ['Mechanical design & workshop',['Fusion 360','AutoCAD','AutoCAD Electrical','Welding','Drilling','Generator assembly'],'generator'],
  ['Signals & technical evaluation',['Communication systems','Technical research','Technical writing','AI circuit evaluation'],'circuit']
 ]
