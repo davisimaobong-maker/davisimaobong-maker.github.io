@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import {useEffect,useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
+import {TimerLab} from './TimerLab'
 import {gsap} from 'gsap'
 import wasm from './physics.wasm?url'
 
@@ -91,7 +92,13 @@ if(current>=0){
  project.querySelector('details')!.open=true
  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(a=>a.href='./'+a.hash)
  if(selected==='timer'){
-  project.firstElementChild!.append(viewer,cover)
+  const log=project.firstElementChild!
+  log.querySelector('h2')!.textContent='Workshop notes'
+  log.append(viewer)
+  const slot=document.createElement('div')
+  slot.className='labSlot'
+  project.prepend(slot)
+  createRoot(slot).render(<TimerLab src={cover.src}/>)
   createRoot(viewer).render(<Viewer/>)
  }else{
   project.querySelector('.viz')!.append(pause)
@@ -107,7 +114,12 @@ if(current>=0){
  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(a=>{
   if(ids.includes(a.hash.slice(1)))a.href=url(a.hash.slice(1))
  })
- document.querySelector('.leader a')!.textContent='View full project　↗'
+ document.querySelector('.leader a')!.textContent='Explore the 555 board　↗'
+ const inspect=document.createElement('a')
+ inspect.href=url('timer')
+ inspect.className='single'
+ inspect.textContent='Inspect the 22 board features ↗'
+ get('timer').firstElementChild!.append(document.createElement('br'),inspect)
  const bar=document.createElement('div')
  bar.className='bar'
  projects.querySelector('.jump')!.replaceWith(bar)
