@@ -1,6 +1,6 @@
-<header><a class="site-name" href="#top">EE<span>/portfolio</span></a>
-<nav class="project-nav" aria-label="Portfolio"><a href="#top">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-<div class="modes"><button id="mode">Day</button><button id="prefs" aria-label="Settings" title="Settings"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h18M1 15h18"/><circle cx="6" cy="5" r="3" fill="var(--surface)"/><circle cx="14" cy="15" r="3" fill="var(--surface)"/></svg></button></div></header>
+<header><a class="site-name" href="#top"><i></i>Davis</a>
+<nav class="project-nav" aria-label="Portfolio"><a href="#projects">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="modes"><a class="talk" href="#contact">Get in touch　↗</a><button id="mode">Day</button><button id="prefs" aria-label="Settings" title="Settings"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h18M1 15h18"/><circle cx="6" cy="5" r="3" fill="var(--surface)"/><circle cx="14" cy="15" r="3" fill="var(--surface)"/></svg></button></div></header>
 <dialog id="panel" aria-labelledby="prefTitle"><form method="dialog"><button aria-label="Close">Close</button></form><h2 id="prefTitle">Settings</h2>
 <fieldset><legend>Appearance</legend><button data-tone="day">Day</button><button data-tone="night">Night</button><button data-tone="system">System</button></fieldset>
 <fieldset><legend>Text size</legend><button data-size="small">Small</button><button data-size="default">Default</button><button data-size="large">Large</button></fieldset>
@@ -9,7 +9,7 @@
 <script>
 (()=>{
 const root=document.documentElement,id=x=>document.getElementById(x),system=matchMedia('(prefers-color-scheme: dark)');
-let mode='night',size='default',quiet=false;
+let mode='day',size='default',quiet=false;
 try{const p=JSON.parse(localStorage.getItem('davis-ui')||'{}');if(['day','night','system'].includes(p.mode))mode=p.mode;if(['small','default','large'].includes(p.size))size=p.size;quiet=p.quiet===true}catch{}
 function apply(){
  const dark=mode==='night'||(mode==='system'&&system.matches)
@@ -26,7 +26,7 @@ id('prefs').onclick=()=>id('panel').showModal()
 document.querySelectorAll('[data-tone]').forEach(b=>b.onclick=()=>{mode=b.dataset.tone;apply()})
 document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=b.dataset.size;apply()})
 id('quiet').onchange=e=>{quiet=e.target.checked;apply()}
-id('restore').onclick=()=>{size='default';mode='night';quiet=false;apply()}
+id('restore').onclick=()=>{size='default';mode='day';quiet=false;apply()}
 system.addEventListener('change',apply);apply()
 document.addEventListener('DOMContentLoaded',()=>{
  apply()

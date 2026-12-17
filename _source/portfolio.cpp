@@ -10,7 +10,7 @@ string read(string file){
 int main(){
  string page=read("original.html");
  auto replace=[&](string key,string val){page.replace(page.find(key),key.size(),val);};
- replace("</style>",read("theme.css")+"</style>");
+ replace("</style>",read("theme.css")+read("type.css")+read("film.css")+"</style>");
  replace("<a href=\"#about\">About</a>","");
  auto start=page.find("<section class=\"intro\">"), scope=page.find("<div class=\"scope\">",start), end=page.find("</section>",scope);
  string wave=page.substr(scope,end-scope);
@@ -72,5 +72,17 @@ document.querySelectorAll('.labcheck button').forEach(button=>{
  replace("Get in touch","Contact");
  replace("<section id=\"experience\">",R"HTML(<section id="experience"><div class="eyebrow">Bus C · Experience</div>)HTML");
  replace("<section id=\"contact\">",R"HTML(<section id="contact"><div class="eyebrow">Bus E · Contact</div>)HTML");
+ auto gallery=page.find("<section id=\"projects\"");
+ auto limit=page.find("</section>",gallery)+10;
+ string grid=page.substr(gallery,limit-gallery);
+ page.erase(gallery,limit-gallery);
+ replace("<main>","<main>"+read("film.html")+grid);
+ replace("Interactive projects","Selected work <em>2024–2026</em>");
+ replace("<div class=\"eyebrow\">Bus D · Projects</div>","");
+ replace("Bus B · About","About");
+ replace("Bus C · Experience","Training");
+ replace("Bus E · Contact","Abuja, Nigeria");
+ replace("Fourth year · Electrical Engineering <b>Bus A</b>","Fourth year · Electrical Engineering");
+ replace("<h1>Davis Etieno</h1>","<h2>Davis Etieno</h2>");
  cout<<page;
 }
