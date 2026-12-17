@@ -1,0 +1,55 @@
+@media screen{
+:root{--ink:#f6f1e7;--muted:#c4bfb5;--accent:#ddccb0;--gold:#cfae74;--bg:#0d0d0d;--panel:#181817}
+body{background:var(--bg);color:var(--ink)}
+header{background:#0d0d0df7;max-width:none;padding:6px 3.5%;border:0;flex-direction:row}
+.site-name{color:var(--ink);font:800 16px Arial;text-decoration:none}
+.site-name:before{display:none}
+nav.project-nav{width:auto;display:flex;gap:2vw;overflow:visible}
+.project-nav a:nth-child(n){color:#d4cbb9;background:none;box-shadow:none;padding:0;min-height:44px;font-size:14px}
+.project-nav a:is(:hover,[aria-current]){color:white;text-decoration:underline;text-underline-offset:6px}
+main{padding:0;max-width:none}
+main>section:not(.opening),.scope{width:87.6%;max-width:1450px;margin:0 auto;padding:5vw 0;border-color:#373532}
+.opening{padding:2.3vw 6.2% 0;background:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:88px 88px;background-position:0 -56px;overflow:hidden}
+.opening .eyebrow{font-size:14px;letter-spacing:.13em}
+.opening .eyebrow:before,#projects .eyebrow:before{content:'';display:inline-block;width:35px;border-top:1px solid #b59c76;margin:0 14px 4px 0}
+.headline{position:relative;margin-top:1vw}
+.headline h1{margin:0;font:900 10.65vw/.956 Arial;letter-spacing:-.079em;-webkit-text-stroke:.027em}
+.status{position:absolute;right:0;top:2.5vw;width:29vw;z-index:1;font:600 clamp(10px,.8vw,17px)/1.8 monospace;letter-spacing:.09em;text-transform:uppercase;color:#d4cbb9}
+.status strong{color:var(--ink)}
+.status strong:before{content:'●';color:#dab87e;text-shadow:0 0 11px #fc9;margin-right:9px}
+.status .actions{margin-top:16px;gap:1vw;flex-wrap:nowrap}
+.status .actions a,.leader a{font:700 1.13vw Arial;letter-spacing:normal;text-transform:none;text-decoration:none}
+.status .actions a{padding:1.2vw 1.5vw;border-radius:0;border:1px solid #888;color:var(--ink)}
+.status .actions a:first-child,.jump a:hover{background:var(--ink);border-color:var(--ink);color:#111}
+.leader{margin:3vw 0 0 7vw;padding-left:1vw;border-left:1px solid #867b6b}
+.leader a{display:block;margin-top:6px;font-size:1vw}
+.opening img{display:block;width:99%;position:relative;margin:1.5vw auto 0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.headline h1{animation:appear .85s both}.opening img{animation:appear 1.1s both}@keyframes appear{from{opacity:0;transform:translateY(38px)}}}
+#timer{display:grid;grid-template-columns:1fr 1fr;gap:4vw;scroll-margin-top:110px}
+h2{letter-spacing:-.055em;color:var(--ink);font-size:clamp(30px,3.25vw,60px)}
+#projects h2,#experience h2,#skills h2,#contact h2{font-size:clamp(38px,5.6vw,96px)}
+p,.skills-group h3,.timeline h3,footer{color:#d3cdc1}
+.eyebrow{margin-bottom:14px}
+.note,.metrics span,.skills-group li,.formula,.download,button.secondary{color:var(--ink);background:#21211f;border-color:#504b43;border-radius:0}
+.jump a,#contact a,button,.scope button{background:#f5efe4;color:#141414;border-radius:0;border-color:#555}
+.jump a{color:var(--ink);background:none}
+#contact,.scope{background:none;border-radius:0}
+.scope canvas{max-width:800px;margin:18px auto;background:#10372f}
+.meter{color:var(--accent)}
+.project .viz{background:#191918;border-color:#373532;border-radius:0;color:var(--ink)}
+.viz canvas{background:#f7f8f4;border-radius:0}
+.controls label,.controls output,.skills-group h3,.skills-section h3{color:var(--ink)}
+input{accent-color:#c9aa76}
+@media(max-width:1000px){.leader{margin:1.4vw 0 0 3vw}.status{width:31vw;letter-spacing:.02em}.opening img{margin-top:3vw}}
+@media(max-width:800px){
+header{flex-direction:column;gap:0;padding:9px 4% 3px}
+nav.project-nav{width:100%;justify-content:space-between;gap:0}
+.project-nav a:nth-child(n){font-size:clamp(11px,3vw,14px);min-height:38px}
+.opening{padding:28px 6.2% 0}.opening .eyebrow{font-size:12px}
+.headline h1{font-size:15.4vw;margin:18px 0 24px}
+.status{position:static;width:auto;font-size:11px}.status .actions{gap:10px}
+.status .actions a,.leader a{font-size:clamp(12px,3.4vw,16px)}.status .actions a{padding:13px 12px}
+.leader{padding-left:12px;margin:22px 0 0}.opening img{width:112%;margin:12px -6% 0}
+#timer,.project{grid-template-columns:1fr}main>section:not(.opening),.scope{padding:36px 0}
+}}
+@media screen{.download:hover{color:#111}.skills-section{background:none}.skills-group li{color:#f4ede2}.site-name{white-space:nowrap}}
