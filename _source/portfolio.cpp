@@ -54,5 +54,23 @@ document.querySelectorAll('.labcheck button').forEach(button=>{
  replace("yld=250*.75*sun,bal=yld-666.6667","yld=window.engine?.solar(sun)??250*.75*sun,bal=yld-(window.engine?.demand()??600/.9)");
  replace("I=V/9,P=I*V","I=window.engine?.current(V)??V/9,P=window.engine?.power(V)??I*V");
  replace("</body>",R"HTML(<script type="module" src="./portfolio.js"></script></body>)HTML");
+ auto logo=page.find("<header>"); 
+ page.replace(logo,page.find("</header>") + 9 - logo,read("header.html"));
+ auto portrait=page.find("<img ",page.find("id=\"about\""));
+ string photo=page.substr(portrait,page.find(">",portrait)-portrait+1);
+ page.erase(portrait,photo.size());
+ replace("@PHOTO@",photo);
+ auto exp=page.find("<section id=\"experience\"");
+ string training=page.substr(exp,page.find("</section>",exp)+10-exp);
+ page.erase(exp,training.size());
+ page.insert(page.find("<section id=\"projects\""),training);
+ replace("Featured builds.","Interactive projects");
+ replace("Who I am","About me");
+ replace("About me · Abuja, Nigeria","Bus B · About");
+ replace("Featured projects","Bus D · Projects");
+
+ replace("Get in touch","Contact");
+ replace("<section id=\"experience\">",R"HTML(<section id="experience"><div class="eyebrow">Bus C · Experience</div>)HTML");
+ replace("<section id=\"contact\">",R"HTML(<section id="contact"><div class="eyebrow">Bus E · Contact</div>)HTML");
  cout<<page;
 }
