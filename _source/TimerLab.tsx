@@ -12,7 +12,7 @@ function region(p:Part):CSSProperties{
 function Magnifier({part:p,src}:{part:Part,src:string}){
  const width=Math.max(120,p.w*1.32,p.h*1.68)
  return <div className="magnifier" aria-hidden="true">
-  <img src={src} alt="" style={{width:percent(W/width),left:percent(.5-p.x/width),top:percent(.5-p.y*1.48/width)}}/>
+  <img src={src} alt="" style={{transform:`scale(${W/width}) translate(${percent(-p.x/W)},${percent(-p.y/H)})`}}/>
   <span>{p.id}</span>
  </div>
 }
@@ -64,7 +64,7 @@ export function TimerLab({src}:{src:string}){
   type:'button' as const,'aria-label':p.id+' · '+p.name,'aria-pressed':pinned===p,
   'data-active':active===p,'aria-controls':'inspection',
   onPointerEnter:(e:React.PointerEvent)=>{if(e.pointerType!=='touch')preview(p)},
-  onPointerLeave:()=>preview(null),onFocus:()=>preview(p),onBlur:()=>preview(null),onClick:()=>choose(p)
+  onFocus:()=>preview(p),onClick:()=>choose(p)
  })
  return <div className="lab555">
  <style>{styles}</style>

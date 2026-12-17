@@ -12,7 +12,7 @@
 .labTitle p,.lab555 .legend{font-size:.88em;margin:0}
 .station{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(300px,1fr);gap:16px;align-items:start}
 .bench,#inspection{border-radius:18px;padding:18px;min-width:0}
-.bench{background:radial-gradient(circle at 45% 40%,#293346,#101620 74%);color:white;position:sticky;top:94px}
+.bench{background:radial-gradient(circle at 45% 40%,#293346,#101620 74%);color:white;position:relative;overflow-anchor:none}
 .bench button{color:#dce4f5;border:1px solid #3f4b62;background:#1d2739}
 .bench button:hover{border-color:var(--blue)}
 .lab555 .bench button[aria-pressed=true]:not(.hot){background:#dce8ff;border-color:#dce8ff;color:#101827}
@@ -23,13 +23,13 @@ body.solo #timer .circuitView>img{display:block;width:100%;height:100%;margin:0;
 .lab555 .circuitView .hot,.beam{position:absolute;translate:-50% -50%;min-width:0;min-height:0;background:none;border:1px solid transparent;border-radius:8px;margin:0;padding:0;overflow:visible;touch-action:manipulation}
 .lab555 .circuitView .hot:after{content:"";position:absolute;top:0;right:0;background:#eff6ff;width:6px;height:6px;box-shadow:0 0 0 3px #184cd782;border-radius:50%}
 .hot span{display:none}
-.lab555 .hot:is([data-active=true],:hover,:focus-visible){border-color:#91d1ff;box-shadow:0 0 0 2px #3594fb70;background:#4799ff1f;z-index:3}
+.lab555 .hot:is([data-active=true],:hover,:focus-visible){border-color:#91d1ff;box-shadow:0 0 0 2px #3594fb70;background:#4799ff1f;outline-offset:2px}
 .lab555 .hot[data-active=true] span{display:block;position:absolute;left:50%;translate:-50% -110%;top:0;background:#c8e4ff;color:#09172c;border-radius:5px;font:700 11px monospace;padding:3px 6px}
 .circuitView .beam{pointer-events:none;border-radius:45%;background:#06081099;transition:background .28s,box-shadow .28s}
 .circuitView .beam.lit{background:radial-gradient(ellipse,#fff8,transparent 64%);box-shadow:0 0 24px var(--lamp),inset 0 0 14px var(--lamp);mix-blend-mode:screen}
 #inspection{background:var(--surface);border:var(--border)}
 .magnifier{aspect-ratio:1.48;background:#161e2d;position:relative;overflow:hidden;border-radius:12px;margin:0 0 14px}
-body.solo #timer .magnifier img{max-width:none;position:absolute;margin:0;height:auto;transition:width .38s ease,left .38s ease,top .38s ease}
+body.solo #timer .magnifier img{max-width:none;position:absolute;margin:0;height:auto;width:100%;left:50%;top:50%;transform-origin:0 0;transition:transform .16s ease-out}
 .magnifier span{position:absolute;bottom:10px;left:10px;font:700 14px monospace;color:white;background:#091124d9;border-radius:6px;padding:5px 9px}
 .lab555 small{color:var(--accent);font:600 11px monospace;text-transform:uppercase;letter-spacing:.08em}
 #inspection h3{margin:6px 0 10px;font-size:1.28em}
@@ -67,3 +67,5 @@ body.solo #timer .magnifier img{max-width:none;position:absolute;margin:0;height
 }
 @media(prefers-reduced-motion:reduce){.lab555 *{transition:none!important}}
 .lab555 .hot span,.lab555 .hot:after{pointer-events:none}
+
+.station{overflow-anchor:none} .lab555 .hot{filter:none;transform:none}

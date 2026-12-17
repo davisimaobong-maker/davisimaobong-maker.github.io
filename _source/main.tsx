@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import {Diagram} from "./Diagrams"
 import {useEffect,useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {TimerLab} from './TimerLab'
@@ -60,7 +61,7 @@ function Walkthrough({id}:{id:string}){
  const [step,setStep]=useState(0)
  return <div className="walk">
   <div className="eyebrow">How it works · Select a stage</div>
-  <div className="path">{steps.map(([name],i)=><button type="button" key={i} aria-pressed={step===i} aria-controls="explanation" onClick={()=>setStep(i)}><span>0{i+1}</span>{name}</button>)}</div>
+  <div className="path">{steps.map(([name],i)=><button type="button" key={i} aria-pressed={step===i} aria-controls="explanation" onClick={()=>setStep(i)}><span>0{i+1}</span><Diagram id={id} index={i}/>{name}</button>)}</div>
   <div id="explanation" aria-live="polite"><p key={step}>{steps[step][1]}</p></div>
  </div>
 }
@@ -104,7 +105,7 @@ if(current>=0){
   project.querySelector('.viz')!.append(pause)
  }
  mount(project,<Walkthrough id={selected}/>)
- if(!reduced)gsap.from(project,{opacity:.25,y:18,duration:.55,ease:'power2.out'})
+ if(!reduced)gsap.from(project,{opacity:.25,y:0,duration:.2,ease:'power2.out'})
 }else{
  createRoot(viewer).render(<Viewer/>)
  document.body.classList.add('catalog')
@@ -128,7 +129,7 @@ if(current>=0){
  createRoot(document.querySelector('.skills-grid')!).render(<Skills/>)
  if(!reduced && 'IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
-   if(e.isIntersecting){observer.unobserve(e.target);gsap.from(e.target,{y:22,opacity:.45,duration:.55,ease:'power2.out'})}
+   if(e.isIntersecting){observer.unobserve(e.target);gsap.from(e.target,{y:8,opacity:.7,duration:.22,ease:'power2.out'})}
   }))
   requestAnimationFrame(()=>document.querySelectorAll('.tile, .bio, .skills-group').forEach(s=>observer.observe(s)))
  }
