@@ -1,0 +1,11 @@
+set -eu
+mkdir -p dist
+g++ -std=c++17 -Wall -Werror portfolio.cpp -o generate
+./generate > dist/index.html
+if command -v zig >/dev/null; then
+  zig c++ -target wasm32-freestanding -nostdlib -fno-exceptions -O3 -Wl,--no-entry -Wl,--export=solar -Wl,--export=demand -Wl,--export=current -Wl,--export=power physics.cpp -o physics.wasm
+else
+  clang++ --target=wasm32 -nostdlib -O3 -Wl,--no-entry -Wl,--export=solar -Wl,--export=demand -Wl,--export=current -Wl,--export=power physics.cpp -o physics.wasm
+fi
+node_modules/.bin/tsc --noEmit --strict --jsx react-jsx --module ESNext --moduleResolution bundler --target ES2022 --skipLibCheck main.tsx
+node_modules/.bin/vite build

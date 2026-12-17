@@ -1,0 +1,33 @@
+name: Build engineering portfolio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['_source/**', '.github/workflows/portfolio.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y clang lld
+      - run: npm ci && npm run build
+        working-directory: _source
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _source/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

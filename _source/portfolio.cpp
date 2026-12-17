@@ -51,5 +51,8 @@ document.querySelectorAll('.labcheck button').forEach(button=>{
  });
 });
 </script></body>)HTML");
+ replace("yld=250*.75*sun,bal=yld-666.6667","yld=window.engine?.solar(sun)??250*.75*sun,bal=yld-(window.engine?.demand()??600/.9)");
+ replace("I=V/9,P=I*V","I=window.engine?.current(V)??V/9,P=window.engine?.power(V)??I*V");
+ replace("</body>",R"HTML(<script type="module" src="./portfolio.js"></script></body>)HTML");
  cout<<page;
 }

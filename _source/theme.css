@@ -71,3 +71,23 @@ summary::-webkit-details-marker{display:none}
 .labcheck output{display:block;color:#dfc99f;font:13px/1.6 monospace;margin-bottom:14px}
 .labcheck output:empty{display:none}
 }
+.opening img{height:auto}
+#viewer:has(.stage)+img{display:none}
+.tools,.route{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tools{margin-top:2.3vw;position:relative;z-index:2;font-size:14px}
+.tools button,.solo #global{background:#191817;color:#f4eddf;border:1px solid #72654d;font:600 14px Arial;padding:11px 15px;border-radius:0}
+.tools button:hover{background:#35302a}
+.stage{height:clamp(285px,45vw,720px);width:100%}
+.stage canvas{cursor:grab;max-width:100%}
+.stage canvas:active{cursor:grabbing}
+#viewer p{font-size:14px;text-align:center}
+.single{display:inline-block;margin:18px 0 0;text-decoration:none;font-weight:bold}
+.route{width:87.6%;margin:40px auto;justify-content:space-between}
+@media screen{
+.solo main>section:not(.selected),.solo main>.scope{display:none}
+.solo main>.selected{padding:42px 0}
+.solo header .project-nav a{color:#d4cbb9;text-decoration:none}
+.solo #global{margin-top:14px}
+}
+@media(max-width:800px){.tools{margin-top:20px}.route{font-size:13px}.tools button{font-size:13px}.stage{height:68vw}}
+@media print{.solo main>section:not(.selected),.solo main>div{display:none!important}.solo main>.selected{display:block!important}}
