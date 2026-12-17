@@ -1,6 +1,17 @@
 <section id="film" aria-label="Introduction">
 <span id="process"></span><div class="screen">
-<div class="scene first"><h1>I build <em>circuits</em><span>Davis Etieno · Electrical &amp; Electronics Engineering<br>Nile University of Nigeria, Abuja</span>that sense and respond.</h1><a class="scroll" href="#projects">Scroll to explore<i></i></a></div>
+<div class="scene first">
+ <div class="coverCopy">
+  <div class="discipline">Electrical &amp; Electronics Engineering</div>
+  <h1>Davis Etieno <em>Idorenyin</em></h1>
+  <div class="equipment" aria-label="Featured engineering projects">
+   <a href="?project=timer"><i></i><strong>555 timer <b>↗</b></strong></a>
+   <a href="?project=generator"><i></i><strong>AC generator <b>↗</b></strong></a>
+   <a href="?project=solar"><i></i><strong>Solar PV <b>↗</b></strong></a>
+  </div>
+ </div>
+ <a class="scroll" href="#projects">Scroll to explore<i></i></a>
+</div>
 <div class="scene second"><div class="index">Davis Etieno<br>10 projects</div><h2>Every project starts with a question. <em>What happens if I change one thing?</em></h2><div class="picker"></div></div>
 <div class="scene third"><h2>Built on the bench.<br><em>Tested</em> in the browser.</h2><div class="prompt"><p>Change an input and follow the signal from the sensor to the output.</p><a href="?project=arduino">Explore the Arduino model <b>→</b></a></div></div>
 <div class="scene fourth"><h2><em>Motion</em> usually turns a light on. I wired mine to turn it <em>off.</em></h2><a href="?project=motion">See the control logic ↗</a></div>
@@ -91,7 +102,7 @@
    const sweep=ease((t-.15)/.71)
    if(t<.86){
     x=x*sweep+(20+i*4+t*19)*(1-sweep)
-    y=y*sweep+(97+i*6-170*t+Math.sin(i*.3)*9)*(1-sweep)
+    y=y*sweep+(116+i*6-170*t+Math.sin(i*.3)*9)*(1-sweep)
    }
    z=.22+.81*Math.exp(-curve*curve*.33)
    ry=-Math.max(-54,Math.min(54,curve*19))
@@ -104,7 +115,7 @@
    mix(ease((t-2.58)/.58),50+Math.sign(u)*(4*Math.abs(u)+.72*u*u),51,.06+.043*Math.abs(u),-Math.tanh(u*3)*26)
    const theta=i*.696+(t-4)*2.5,r=8+i*3.3
    mix(ease((t-3.66)/.51),54+r*Math.cos(theta),50+r*Math.sin(theta)*w/h,.12+i*.048,0,theta*180/Math.PI+90)
-   alpha=(1-ease((t-4.4)/.42))*(1-ease((t-3.7)/.4)*clamp((47-x)/14)*.89)
+   alpha=ease(t/.16)*(1-ease((t-4.4)/.42))*(1-ease((t-3.7)/.4)*clamp((47-x)/14)*.89)
    const px=w*x/100,py=h*y/100,margin=width*z*.9
    const outside=alpha<.002||px< -margin||px>w+margin||py< -margin||py>h+margin
    if(a.hidden!==outside)a.hidden=outside

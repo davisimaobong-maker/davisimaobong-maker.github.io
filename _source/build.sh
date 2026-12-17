@@ -9,3 +9,4 @@ else
 fi
 node_modules/.bin/tsc --noEmit --strict --jsx react-jsx --module ESNext --moduleResolution bundler --target ES2022 --skipLibCheck main.tsx
 node_modules/.bin/vite build
+cp equipment.webp dist/

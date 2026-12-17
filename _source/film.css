@@ -117,3 +117,36 @@ main>section#story{padding-top:18px}
 #about.profile p{font-size:1.08em;line-height:1.6}
 nav.project-nav{backdrop-filter:none;background:var(--surface)}
 }
+@media screen{
+.first .coverCopy{position:absolute;inset:9% 0 13%;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.discipline{color:var(--accent);font:600 clamp(11px,1vw,16px)/1.4 system-ui,sans-serif;letter-spacing:.08em}
+.first .coverCopy h1{position:static;transform:none;letter-spacing:-.038em;font-size:min(8.7vw,14vh);line-height:1.05;margin:1.2vh 0 3.7vh}
+.equipment{display:grid;width:min(84vw,103vh,1250px);grid-template-columns:31fr 35fr 34fr;gap:5%;align-items:end}
+.equipment a{display:flex;flex-direction:column;align-items:center;min-width:0;color:var(--ink);text-decoration:none;gap:2.2vh;border-radius:16px}
+.equipment i{display:block;width:100%;background-image:url('./equipment.webp');background-size:auto 100%;background-repeat:no-repeat;filter:drop-shadow(0 14px 10px #0002);transition:transform .42s cubic-bezier(.2,.8,.25,1)}
+.equipment a:first-child i{aspect-ratio: .929;background-position:left}
+.equipment a:nth-child(2) i{aspect-ratio:1.05;background-position:47.7%}
+.equipment a:last-child i{aspect-ratio:1.017;background-position:right}
+.equipment strong{font:500 clamp(13px,1vw,18px)/1.4 system-ui,sans-serif;color:inherit}
+.equipment b{color:var(--accent);font-weight:500;margin-left:4px}
+.equipment a:is(:hover,:focus-visible){color:var(--accent)}
+.equipment a:is(:hover,:focus-visible) i{transform:translateY(-7px) scale(1.06)}
+.first .scroll{bottom:4%}
+@media(max-width:760px) and (orientation:portrait){
+.first .coverCopy{inset:14% 0 12%}
+.discipline{font-size:clamp(10px,2.65vw,14px);letter-spacing:.04em}
+.first .coverCopy h1{font-size:min(16.3vw,10vh);margin:2vh 0 5vh;line-height:.96}
+.first h1 em{display:block}
+.equipment{width:92vw;gap:2%}
+.equipment strong{font-size:clamp(10px,2.75vw,14px)}
+.equipment b{margin-left:0}
+.equipment a{gap:1vh}
+}
+@media(max-height:540px) and (orientation:landscape){
+.first .coverCopy{inset:20% 0 10%}
+.first .coverCopy h1{font-size:10vh;margin:1vh auto}
+.equipment{width:90vh}.equipment strong{font-size:11px}.first .scroll{bottom:2%;font-size:8px}.scroll i{display:none}
+header{padding:8px 4%}nav.project-nav{top:6px}
+}
+@media(prefers-reduced-motion:reduce){.equipment i{transition:none!important;transform:none!important}}
+}

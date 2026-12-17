@@ -463,6 +463,39 @@ main>section#story{padding-top:18px}
 #about.profile p{font-size:1.08em;line-height:1.6}
 nav.project-nav{backdrop-filter:none;background:var(--surface)}
 }
+@media screen{
+.first .coverCopy{position:absolute;inset:9% 0 13%;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.discipline{color:var(--accent);font:600 clamp(11px,1vw,16px)/1.4 system-ui,sans-serif;letter-spacing:.08em}
+.first .coverCopy h1{position:static;transform:none;letter-spacing:-.038em;font-size:min(8.7vw,14vh);line-height:1.05;margin:1.2vh 0 3.7vh}
+.equipment{display:grid;width:min(84vw,103vh,1250px);grid-template-columns:31fr 35fr 34fr;gap:5%;align-items:end}
+.equipment a{display:flex;flex-direction:column;align-items:center;min-width:0;color:var(--ink);text-decoration:none;gap:2.2vh;border-radius:16px}
+.equipment i{display:block;width:100%;background-image:url('./equipment.webp');background-size:auto 100%;background-repeat:no-repeat;filter:drop-shadow(0 14px 10px #0002);transition:transform .42s cubic-bezier(.2,.8,.25,1)}
+.equipment a:first-child i{aspect-ratio: .929;background-position:left}
+.equipment a:nth-child(2) i{aspect-ratio:1.05;background-position:47.7%}
+.equipment a:last-child i{aspect-ratio:1.017;background-position:right}
+.equipment strong{font:500 clamp(13px,1vw,18px)/1.4 system-ui,sans-serif;color:inherit}
+.equipment b{color:var(--accent);font-weight:500;margin-left:4px}
+.equipment a:is(:hover,:focus-visible){color:var(--accent)}
+.equipment a:is(:hover,:focus-visible) i{transform:translateY(-7px) scale(1.06)}
+.first .scroll{bottom:4%}
+@media(max-width:760px) and (orientation:portrait){
+.first .coverCopy{inset:14% 0 12%}
+.discipline{font-size:clamp(10px,2.65vw,14px);letter-spacing:.04em}
+.first .coverCopy h1{font-size:min(16.3vw,10vh);margin:2vh 0 5vh;line-height:.96}
+.first h1 em{display:block}
+.equipment{width:92vw;gap:2%}
+.equipment strong{font-size:clamp(10px,2.75vw,14px)}
+.equipment b{margin-left:0}
+.equipment a{gap:1vh}
+}
+@media(max-height:540px) and (orientation:landscape){
+.first .coverCopy{inset:20% 0 10%}
+.first .coverCopy h1{font-size:10vh;margin:1vh auto}
+.equipment{width:90vh}.equipment strong{font-size:11px}.first .scroll{bottom:2%;font-size:8px}.scroll i{display:none}
+header{padding:8px 4%}nav.project-nav{top:6px}
+}
+@media(prefers-reduced-motion:reduce){.equipment i{transition:none!important;transform:none!important}}
+}
 </style></head><body id="top"><header><a class="site-name" href="#top"><i></i>Davis</a>
 <nav class="project-nav" aria-label="Portfolio"><a href="#projects">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <div class="modes"><a class="talk" href="#contact">Contact　↗</a><button id="mode">Day</button><button id="prefs" aria-label="Settings" title="Settings"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h18M1 15h18"/><circle cx="6" cy="5" r="3" fill="var(--surface)"/><circle cx="14" cy="15" r="3" fill="var(--surface)"/></svg></button></div></header>
@@ -503,7 +536,18 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 <main><section id="film" aria-label="Introduction">
 <span id="process"></span><div class="screen">
-<div class="scene first"><h1>I build <em>circuits</em><span>Davis Etieno · Electrical &amp; Electronics Engineering<br>Nile University of Nigeria, Abuja</span>that sense and respond.</h1><a class="scroll" href="#projects">Scroll to explore<i></i></a></div>
+<div class="scene first">
+ <div class="coverCopy">
+  <div class="discipline">Electrical &amp; Electronics Engineering</div>
+  <h1>Davis Etieno <em>Idorenyin</em></h1>
+  <div class="equipment" aria-label="Featured engineering projects">
+   <a href="?project=timer"><i></i><strong>555 timer <b>↗</b></strong></a>
+   <a href="?project=generator"><i></i><strong>AC generator <b>↗</b></strong></a>
+   <a href="?project=solar"><i></i><strong>Solar PV <b>↗</b></strong></a>
+  </div>
+ </div>
+ <a class="scroll" href="#projects">Scroll to explore<i></i></a>
+</div>
 <div class="scene second"><div class="index">Davis Etieno<br>10 projects</div><h2>Every project starts with a question. <em>What happens if I change one thing?</em></h2><div class="picker"></div></div>
 <div class="scene third"><h2>Built on the bench.<br><em>Tested</em> in the browser.</h2><div class="prompt"><p>Change an input and follow the signal from the sensor to the output.</p><a href="?project=arduino">Explore the Arduino model <b>→</b></a></div></div>
 <div class="scene fourth"><h2><em>Motion</em> usually turns a light on. I wired mine to turn it <em>off.</em></h2><a href="?project=motion">See the control logic ↗</a></div>
@@ -594,7 +638,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    const sweep=ease((t-.15)/.71)
    if(t<.86){
     x=x*sweep+(20+i*4+t*19)*(1-sweep)
-    y=y*sweep+(97+i*6-170*t+Math.sin(i*.3)*9)*(1-sweep)
+    y=y*sweep+(116+i*6-170*t+Math.sin(i*.3)*9)*(1-sweep)
    }
    z=.22+.81*Math.exp(-curve*curve*.33)
    ry=-Math.max(-54,Math.min(54,curve*19))
@@ -607,7 +651,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    mix(ease((t-2.58)/.58),50+Math.sign(u)*(4*Math.abs(u)+.72*u*u),51,.06+.043*Math.abs(u),-Math.tanh(u*3)*26)
    const theta=i*.696+(t-4)*2.5,r=8+i*3.3
    mix(ease((t-3.66)/.51),54+r*Math.cos(theta),50+r*Math.sin(theta)*w/h,.12+i*.048,0,theta*180/Math.PI+90)
-   alpha=(1-ease((t-4.4)/.42))*(1-ease((t-3.7)/.4)*clamp((47-x)/14)*.89)
+   alpha=ease(t/.16)*(1-ease((t-4.4)/.42))*(1-ease((t-3.7)/.4)*clamp((47-x)/14)*.89)
    const px=w*x/100,py=h*y/100,margin=width*z*.9
    const outside=alpha<.002||px< -margin||px>w+margin||py< -margin||py>h+margin
    if(a.hidden!==outside)a.hidden=outside
