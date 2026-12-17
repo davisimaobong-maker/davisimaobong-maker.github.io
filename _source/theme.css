@@ -53,3 +53,21 @@ nav.project-nav{width:100%;justify-content:space-between;gap:0}
 #timer,.project{grid-template-columns:1fr}main>section:not(.opening),.scope{padding:36px 0}
 }}
 @media screen{.download:hover{color:#111}.skills-section{background:none}.skills-group li{color:#f4ede2}.site-name{white-space:nowrap}}
+@media screen{
+.log h3,.labcheck summary,.log summary{font:600 15px/1.5 Arial,sans-serif;color:#f6f1e7}
+.log h3{margin:0 0 10px}
+.log table{width:100%;border-collapse:collapse;text-align:left;font-size:clamp(12px,1.1vw,16px)}
+.log caption{text-align:left;color:#ccb895;font:12px monospace;padding:6px 0}
+.log td,.log th{border-top:1px solid #403c34;padding:12px 4px}
+.lamp{display:inline-block;vertical-align:middle;width:.62em;height:.62em;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor;margin-right:.45em}
+.red{color:#ff6258}.amber{color:#ffbb47}.green{color:#62dd94}
+.log details,.labcheck{margin-top:18px;border-block:1px solid #403c34}
+.log summary,.labcheck summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:15px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+.log summary:after,.labcheck summary:after{content:'+';color:#dfc99f;font-size:20px}
+.log details[open] summary:after,.labcheck[open] summary:after{content:'−'}
+.labcheck button{font-size:13px;margin:0 7px 12px 0;padding:9px 12px}
+.labcheck button:hover,.labcheck button:focus-visible{background:#dfc99f}
+.labcheck output{display:block;color:#dfc99f;font:13px/1.6 monospace;margin-bottom:14px}
+.labcheck output:empty{display:none}
+}

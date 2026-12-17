@@ -4,8 +4,21 @@
 <h1>Electrical<br>Engineering</h1>
 <div class="status"><strong>Fourth year · Nile University of Nigeria</strong><br>Abuja, Nigeria · Open to internships
 <div class="actions"><a href="#projects">Explore projects　→</a><a href="#contact">Contact Davis</a></div>
-<div class="leader">Traffic light prototype<br>Dual 555 timer · Concept render<a href="#timer">See the build　→</a></div></div>
+<div class="leader">Traffic light prototype<br>Dual 555 timer · Concept render<a href="#timer">Read the build log　→</a></div></div>
 </div>
 <img src="data:image/webp;base64,@BOARD@" alt="Concept render of a traffic light circuit with two NE555 timers and three LEDs">
 </section>
-<section id="timer"><div><div class="eyebrow">Electronics workshop · Abuja</div><h2>Traffic light prototype</h2></div><div><p>I built a three-light signal with two 555 timers on a breadboard and transferred it to vero board. The green light switched to amber, but the red light stayed on through both phases.</p><a href="#about">About my work　→</a></div></section>
+<section id="timer">
+<div><div class="eyebrow">Build log · Electronics workshop</div><h2>Traffic light prototype</h2>
+<p>The green light changed to amber on cue. Why did the red light stay on?</p>
+<a href="#about">About my work　→</a></div>
+<div class="log">
+<h3>01　Assembly</h3>
+<p>I wired two 555 timers and three LEDs on a breadboard, then transferred the circuit to vero board. My goal was to light one LED at a time.</p>
+<h3>02　Sequence test</h3>
+<table><caption>Workshop observations</caption><thead><tr><th>Phase</th><th>Expected</th><th>Observed</th></tr></thead><tbody>
+<tr><th scope="row">Go</th><td><i class="lamp green"></i>Green</td><td><i class="lamp green"></i>Green + <i class="lamp red"></i>red</td></tr>
+<tr><th scope="row">Caution</th><td><i class="lamp amber"></i>Amber</td><td><i class="lamp amber"></i>Amber + <i class="lamp red"></i>red</td></tr>
+</tbody></table>
+<details><summary>03　Next test · Red LED</summary><p>I haven’t isolated the cause yet. I’d compare the red LED connection with both timer outputs during the green and amber phases. If the output changes while the LED stays lit, I’d check for an unintended current path on the vero board. If the output stays fixed, I’d check the timer inputs first.</p></details>
+</div></section>
