@@ -46,37 +46,73 @@
  const picker=film.querySelector('.picker')
  designs.forEach(([key,name])=>{const a=document.createElement('a');a.href='?project='+key;a.textContent=name;picker.append(a)})
  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)}
- let queued=false
- function paint(){
+ const media=matchMedia('(prefers-reduced-motion: reduce)')
+ const nav=Array.from(document.querySelectorAll('.project-nav a'))
+ let targets
+ let queued=false,lastTime=0,position=-1,previousWidth=0,previousH=0,previousTab=null
+ function paint(now){
   queued=false
   const w=innerWidth,h=innerHeight,m=w<720
-  const still=matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.dataset.quiet==="true";const t=still?0:clamp(-film.getBoundingClientRect().top/Math.max(1,film.offsetHeight-h))*5
-  const over=document.querySelector('#projects').getBoundingClientRect()
-  document.querySelectorAll('.project-nav a').forEach(a=>a.classList.toggle('on',a.hash===(over.top<=65&&over.bottom>65?'#projects':t>1.28&&over.top>65?'#process':over.bottom<=65?(document.querySelector('#contact').getBoundingClientRect().top<h*.6?'#contact':'#about'):'')))
+  const still=media.matches||document.documentElement.dataset.quiet==='true'
+  // Read geometry once, before writing any styles.
+  const bounds=film.getBoundingClientRect()
+  if(!targets){if(!document.getElementById('contact'))return;targets=['projects','about','contact'].map(id=>document.getElementById(id))}
+  const [over,about,contact]=targets.map(el=>el.getBoundingClientRect())
+  const target=still?0:clamp(-bounds.top/Math.max(1,bounds.height-h))*5
+  const tab=contact.top<h*.6?'#contact':about.top<=90?'#about':over.top<=85?'#projects':target>1.28?'#process':''
+  if(previousTab!==tab){
+   nav.forEach(a=>a.classList.toggle('on',a.hash===tab))
+   previousTab=tab
+  }
+  document.body.classList.toggle('inverse',target>3.9&&bounds.bottom>0||over.top<=40&&over.bottom>40)
+  if(bounds.bottom<0||document.hidden){position=-1;return}
+  const width=Math.min(w*(m?.5:.37),h*.82)
+  const changed=width!==previousWidth||h!==previousH
+  if(!changed&&position===target)return
+  const delta=target-position
+  const elapsed=Math.min(64,Math.max(1,(now||performance.now())-lastTime))
+  lastTime=now||performance.now()
+  if(changed||still||position<0||Math.abs(delta)>.55||Math.abs(delta)<.00065)position=target
+  else{position+=delta*(1-Math.exp(-elapsed/38));refresh()}
+  if(changed){
+   previousWidth=width;previousH=h
+   cards.forEach(a=>a.style.width=width+'px')
+  }
+  const t=position
   const show=[1-ease((t-.25)/.53),ease((t-1.4)/.4)-ease((t-2.55)/.45),ease((t-2.83)/.36)-ease((t-3.64)/.38),ease((t-3.85)/.32)-ease((t-4.72)/.28)]
   scenes.forEach((s,i)=>{s.style.opacity=show[i];s.inert=show[i]<.5;s.style.pointerEvents=show[i]>.5?'auto':'none'})
   film.style.setProperty('--dark',ease((t-3.68)/.44))
   film.style.setProperty('--blue',ease((t-4.33)/.49))
-  document.body.classList.toggle('inverse',t>3.9&&film.getBoundingClientRect().bottom>0||document.querySelector('#projects').getBoundingClientRect().top<=40&&document.querySelector('#projects').getBoundingClientRect().bottom>40)
-  const width=Math.min(w*(m?.5:.37),h*.82)
   cards.forEach((a,i)=>{
    let x,y,z,ry=0,rz=0,alpha=1
    const d=i-9.5
    const curve=d*.53+(t-.88)*6
    x=50+curve*(m?48:31);y=50+34*Math.pow(1.3-t,3)-12*(t-.9)+curve*curve*2
-   if(t<.86){x=20+i*4+t*19;y=97+i*6-170*t+Math.sin(i*.3)*9;rz=-48+i*4;const v=ease((t-.15)/.71);x+=(50+curve*31-x)*v;y+=(50+curve*curve*2-y)*v}
-   z=.22+.81*Math.exp(-curve*curve*.33);ry=-Math.max(-54,Math.min(54,curve*19));rz=t<.86?rz*(1-ease(t/.86)):curve*3
+   const sweep=ease((t-.15)/.71)
+   if(t<.86){
+    x=x*sweep+(20+i*4+t*19)*(1-sweep)
+    y=y*sweep+(97+i*6-170*t+Math.sin(i*.3)*9)*(1-sweep)
+   }
+   z=.22+.81*Math.exp(-curve*curve*.33)
+   ry=-Math.max(-54,Math.min(54,curve*19))
+   rz=(-48+i*4)*(1-sweep)+curve*3*sweep
    const mix=(p,X,Y,Z,R=0,A=0)=>{x+=(X-x)*p;y+=(Y-y)*p;z+=(Z-z)*p;ry+=(R-ry)*p;rz+=(A-rz)*p}
    mix(ease((t-.94)/.46),50+d*9,6-d*2,.245,0,-8)
    const v=d+(t-2.13)*6
-   mix(ease((t-1.36)/.42),50+v*5.8,50-v*(m?3.35:5.2),.24+.39*Math.exp(-v*v*1.3),Math.sign(v)*53*clamp(Math.abs(v)),8*Math.sign(v))
+   mix(ease((t-1.36)/.42),50+v*5.8,50-v*(m?3.35:5.2),.24+.39*Math.exp(-v*v*1.3),Math.sign(v)*53*clamp(Math.abs(v)),8*Math.tanh(v*3))
    const u=d+(t-3.3)*2
-   mix(ease((t-2.58)/.58),50+Math.sign(u)*(4*Math.abs(u)+.72*u*u),51,.06+.043*Math.abs(u),-Math.sign(u)*26)
+   mix(ease((t-2.58)/.58),50+Math.sign(u)*(4*Math.abs(u)+.72*u*u),51,.06+.043*Math.abs(u),-Math.tanh(u*3)*26)
    const theta=i*.696+(t-4)*2.5,r=8+i*3.3
    mix(ease((t-3.66)/.51),54+r*Math.cos(theta),50+r*Math.sin(theta)*w/h,.12+i*.048,0,theta*180/Math.PI+90)
    alpha=(1-ease((t-4.4)/.42))*(1-ease((t-3.7)/.4)*clamp((47-x)/14)*.89)
-   a.style.pointerEvents=alpha<.35?"none":"auto";a.style.width=width+'px';a.style.opacity=alpha;a.style.zIndex=String(Math.floor(100*z))
-   a.style.transform='translate(-50%,-50%) translate('+x+'vw,'+y+'vh) perspective(900px) rotateY('+ry+'deg) rotateZ('+rz+'deg) scale('+z+')'
+   const px=w*x/100,py=h*y/100,margin=width*z*.9
+   const outside=alpha<.002||px< -margin||px>w+margin||py< -margin||py>h+margin
+   if(a.hidden!==outside)a.hidden=outside
+   if(outside)return
+   a.style.pointerEvents=alpha<.35?'none':'auto'
+   a.style.opacity=alpha.toFixed(3)
+   a.style.zIndex=String(Math.round(24*z))
+   a.style.transform='translate3d('+(px-width/2).toFixed(2)+'px,'+(py-width*.3125).toFixed(2)+'px,0) perspective(900px) rotateY('+ry.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg) scale('+z.toFixed(4)+')'
   })
  }
  function refresh(){if(!queued){queued=true;requestAnimationFrame(paint)}}
@@ -107,6 +143,8 @@
  }
  const watcher=new MutationObserver(decorate);watcher.observe(document.querySelector('main'),{childList:true,subtree:true})
  addEventListener('pageshow',()=>document.querySelectorAll('.zoomPreview').forEach(n=>n.remove()))
- addEventListener('DOMContentLoaded',paint)
+ media.addEventListener('change',refresh)
+ document.addEventListener('visibilitychange',refresh)
+ addEventListener('DOMContentLoaded',refresh)
 })()
 </script>

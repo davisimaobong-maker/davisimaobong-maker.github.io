@@ -56,7 +56,7 @@ document.querySelectorAll('.labcheck button').forEach(button=>{
  replace("</body>",R"HTML(<script type="module" src="./portfolio.js"></script></body>)HTML");
  auto logo=page.find("<header>"); 
  page.replace(logo,page.find("</header>") + 9 - logo,read("header.html"));
- auto portrait=page.find("<img ",page.find("id=\"about\""));
+ auto portrait=page.find("<img ",page.find("class=\"bio\""));
  string photo=page.substr(portrait,page.find(">",portrait)-portrait+1);
  page.erase(portrait,photo.size());
  replace("@PHOTO@",photo);
@@ -83,6 +83,11 @@ document.querySelectorAll('.labcheck button').forEach(button=>{
  replace("Bus C · Experience","Training");
  replace("Bus E · Contact","Abuja, Nigeria");
  replace("Fourth year · Electrical Engineering <b>Bus A</b>","Fourth year · Electrical Engineering");
- replace("<h1>Davis Etieno</h1>","<h2>Davis Etieno</h2>");
+ replace("<h1>Davis Etieno</h1>","<h2>Davis Etieno Idorenyin</h2>");
+ auto bio=page.find("<section id=\"about\" class=\"bio\"");
+ string story=page.substr(bio,page.find("</section>",bio)+10-bio);
+ page.erase(bio,story.size());
+ story.replace(story.find("id=\"about\""),10,"id=\"story\"");
+ page.insert(page.find("<section class=\"opening\">"),story);
  cout<<page;
 }

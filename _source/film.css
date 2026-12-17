@@ -101,3 +101,19 @@ html[data-quiet=true] main>section#projects{margin-top:0;background:#243d81;padd
 html[data-quiet=true] #projects .bar{position:static;margin-bottom:15px}
 @media(max-width:760px){.first h1{font-size:11vw}.first span{margin:3vh auto}}
 }
+.poster[hidden]{display:none}
+.poster{will-change:transform,opacity;contain:layout paint;aspect-ratio:8/5}
+.screen{contain:layout paint}
+.scene{will-change:opacity}
+@media screen{
+main>section#about{padding-bottom:30px;min-height:0}
+main>section#story{padding-top:18px}
+#story>div{max-width:74ch}
+#story p{font-size:1.06em;line-height:1.76}
+#story .eyebrow{display:none}
+}
+@media screen{
+#about.profile h2{font-size:clamp(42px,4.1vw,68px)}
+#about.profile p{font-size:1.08em;line-height:1.6}
+nav.project-nav{backdrop-filter:none;background:var(--surface)}
+}
