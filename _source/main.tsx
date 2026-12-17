@@ -34,39 +34,90 @@ function Viewer(){
  <span role="status">{message}</span></div>
  {open&&<><div className="stage" ref={mount}/><p>Drag to rotate · Arrow keys to adjust · Red stays lit during both phases, as observed in the workshop.</p></>}</>
 }
-createRoot(document.getElementById('viewer')!).render(<Viewer/>)
-const projects=Array.from(document.querySelectorAll<HTMLElement>('section.project'))
-function ProjectNav({index}:{index:number}){
- const next=projects[(index+1)%projects.length]
- return <div className="route"><a href="./#projects">← All projects</a><span>{index+1} / {projects.length}</span><a href={'?project='+next.id}>Next project →</a></div>
+import {stories,skills} from './stories'
+const get=(id:string)=>document.getElementById(id)!
+const ids=Object.keys(stories)
+const url=(id:string)=>'?project='+encodeURIComponent(id)
+const selected=new URLSearchParams(location.search).get('project')||''
+const title=(id:string)=>get(id).querySelector('h2')!.textContent!
+const cover=document.querySelector<HTMLImageElement>('.opening img')!
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+function Gallery(){
+ return <div className="gallery">{ids.map((id,i)=>{
+  const story=stories[id]
+  return <a key={id} href={url(id)} className="tile" aria-label={'Open full project: '+title(id)}>
+   <div className="preview" ref={node=>{
+    if(node&&!node.firstChild)node.append(id==='timer'?cover.cloneNode(true):get(id).querySelector('canvas')!)
+   }}/>
+   <div className="caption"><small>{String(i+1).padStart(2,'0')}　/　{story.category}</small>
+    <h3>{title(id)}</h3><p>{story.question}</p><strong>View full project　↗</strong></div>
+  </a>
+ })}</div>
 }
-const selected=new URLSearchParams(location.search).get('project')
-const current=projects.findIndex(el=>el.id===selected)
+function Walkthrough({id}:{id:string}){
+ const steps=stories[id].steps
+ const [step,setStep]=useState(0)
+ return <div className="walk">
+  <div className="eyebrow">How it works · Select a stage</div>
+  <div className="path">{steps.map(([name],i)=><button type="button" key={i} aria-pressed={step===i} aria-controls="explanation" onClick={()=>setStep(i)}><span>0{i+1}</span>{name}</button>)}</div>
+  <div id="explanation" aria-live="polite"><p key={step}>{steps[step][1]}</p></div>
+ </div>
+}
+function Skills(){
+ return <>{skills.map(([group,items,id])=><div key={group} className="skills-group">
+ <h3>{group}</h3><ul>{items.map(item=><li key={item}>{item}</li>)}</ul>
+ <a href={url(id)}>{title(id)}　↗</a></div>)}</>
+}
+function mount(parent:Element,element:React.ReactNode,first=false){
+ const slot=document.createElement('div')
+ if(first)parent.prepend(slot);else parent.append(slot)
+ createRoot(slot).render(element)
+}
+const main=document.querySelector('main')!
+const boardLink=document.createElement('a')
+boardLink.href=url('timer');boardLink.className='boardLink'
+boardLink.setAttribute('aria-label','Open the full dual 555 traffic light project')
+cover.replaceWith(boardLink);boardLink.append(cover)
+const viewer=get('viewer')
+const pause=get('global')
+const current=ids.indexOf(selected)
 if(current>=0){
- const project=projects[current]
- document.title=project.querySelector('h2')!.textContent+' · Davis Etieno'
+ const project=get(selected)
+ document.title=title(selected)+' · Davis Etieno'
  document.body.classList.add('solo')
  project.classList.add('selected')
- const slot=document.createElement('div')
- document.querySelector('main')!.prepend(slot)
- createRoot(slot).render(<ProjectNav index={current}/>)
+ const next=ids[(current+1)%ids.length]
+ mount(main,<div className="route"><a href="./#projects">← All projects</a><span>{current+1} / {ids.length}</span><a href={url(next)}>Next · {title(next)} →</a></div>,true)
  project.querySelector('details')!.open=true
  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(a=>a.href='./'+a.hash)
- const pause=document.getElementById('global')!
- project.querySelector('.viz')!.append(pause)
+ if(selected==='timer'){
+  project.firstElementChild!.append(viewer,cover)
+  createRoot(viewer).render(<Viewer/>)
+ }else{
+  project.querySelector('.viz')!.append(pause)
+ }
+ mount(project,<Walkthrough id={selected}/>)
+ if(!reduced)gsap.from(project,{opacity:.25,y:18,duration:.55,ease:'power2.out'})
 }else{
- projects.forEach(el=>{
-  const a=document.createElement('a')
-  a.href='?project='+el.id
-  a.className='single'
-  a.textContent='Open project ↗'
-  a.setAttribute('aria-label','Open '+el.querySelector('h2')!.textContent)
-  el.querySelector('.labcheck')!.after(a)
+ createRoot(viewer).render(<Viewer/>)
+ document.body.classList.add('catalog')
+ const projects=get('projects')
+ const oldHash=location.hash.slice(1)
+ if(ids.includes(oldHash)&&oldHash!=='timer')location.replace(url(oldHash))
+ document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(a=>{
+  if(ids.includes(a.hash.slice(1)))a.href=url(a.hash.slice(1))
  })
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+ document.querySelector('.leader a')!.textContent='View full project　↗'
+ const bar=document.createElement('div')
+ bar.className='bar'
+ projects.querySelector('.jump')!.replaceWith(bar)
+ bar.append(pause)
+ mount(projects,<Gallery/>)
+ createRoot(document.querySelector('.skills-grid')!).render(<Skills/>)
+ if(!reduced && 'IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
    if(e.isIntersecting){observer.unobserve(e.target);gsap.from(e.target,{y:22,opacity:.45,duration:.55,ease:'power2.out'})}
   }))
-  document.querySelectorAll('main>section:not(.opening)').forEach(s=>observer.observe(s))
+  requestAnimationFrame(()=>document.querySelectorAll('.tile, .bio, .skills-group').forEach(s=>observer.observe(s)))
  }
 }
