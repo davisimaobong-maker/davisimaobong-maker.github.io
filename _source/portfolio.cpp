@@ -15,7 +15,7 @@ int main(){
  auto start=page.find("<section class=\"intro\">"), scope=page.find("<div class=\"scope\">",start), end=page.find("</section>",scope);
  string wave=page.substr(scope,end-scope);
  page.replace(start,end+10-start,read("opening.html"));
- replace("@BOARD@",read("board.b64"));
+
  replace("<section id=\"projects\"><h2>Interactive projects</h2>","<section id=\"projects\"><div class=\"eyebrow\">Featured projects</div><h2>Featured builds.</h2>");
  replace("<section id=\"experience\">",wave+"<section id=\"experience\">");
  replace("href=\"Davis_Etieno_Interactive_Engineering_Portfolio.html\"","href=\"index.html\"");

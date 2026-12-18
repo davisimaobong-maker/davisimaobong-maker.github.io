@@ -209,7 +209,8 @@ main>section.bio{display:block;max-width:1050px}
 @media(max-width:920px){header{flex-wrap:wrap;padding:9px 5%;gap:5px}nav.project-nav{display:flex;order:3;width:100%;justify-content:space-between;flex-wrap:nowrap;gap:14px;overflow-x:auto}main>section.profile{grid-template-columns:1fr;gap:40px;min-height:auto}.portrait{order:-1;width:190px}main>section:not(.opening),main>.opening,main>.scope,.route,footer{width:89%;padding-block:36px}.specs,.profile p{max-width:100%}.route{padding-block:12px}}
 @media(max-width:680px){main>.opening{display:block}.opening img{margin:16px auto}.profile h1{font-size:clamp(2em,8vw,2.6em)}.specs{gap:9px}.specs a{padding:11px;font-size:.85em;overflow-wrap:anywhere}.site-name{font-size:15px}.modes{gap:6px}.modes button,.links a{font-size:12px;padding:8px 10px}header .project-nav a:nth-child(n),body.solo header .project-nav a:nth-child(n){font-size:12px}nav.project-nav{gap:11px}.profile .eyebrow{font-size:.71em}.links{gap:6px}.timeline>div{min-width:0}.path button{font-size:12px}.log td,.log th{font-size:11px}.route{font-size:13px}}
 html[data-quiet=true]{scroll-behavior:auto}
-html[data-quiet=true] *{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}
+html[data-quiet=true] *{animation:none!important;transition:none!important}
+html[data-quiet=true] :is(.tile,.equipment i,.preview,.preview>*,.boardLink img,.specs a,.skills-group,.bio){transform:none!important}
 }
 @media print{.stations,dialog{display:none!important}}
 @media screen{

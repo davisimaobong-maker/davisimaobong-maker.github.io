@@ -11,3 +11,6 @@ node_modules/.bin/tsc --noEmit --strict --jsx react-jsx --module ESNext --module
 node_modules/.bin/vite build
 cp equipment.webp dist/
 cp -r references dist/
+
+base64 -d board.b64 > dist/board.webp
+cp Davis-Etieno-Idorenyin-Resume.pdf dist/

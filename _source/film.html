@@ -4,10 +4,12 @@
  <div class="coverCopy">
   <div class="discipline">Electrical &amp; Electronics Engineering</div>
   <h1>Davis Etieno <em>Idorenyin</em></h1>
+  <p class="summaryLine">I build and test circuits and Arduino systems, and I work with solar power setups.</p>
+  <div class="heroActions"><a href="#projects">View my work ↓</a><a href="./Davis-Etieno-Idorenyin-Resume.pdf" download>Download resume</a></div>
   <div class="equipment" aria-label="Featured engineering projects">
-   <a href="?project=timer"><i></i><strong>555 timer <b>↗</b></strong></a>
-   <a href="?project=generator"><i></i><strong>AC generator <b>↗</b></strong></a>
-   <a href="?project=solar"><i></i><strong>Solar PV <b>↗</b></strong></a>
+   <a href="?project=timer"><i></i><strong>555 timer <b>↗︎</b></strong></a>
+   <a href="?project=generator"><i></i><strong>AC generator <b>↗︎</b></strong></a>
+   <a href="?project=solar"><i></i><strong>Solar PV <b>↗︎</b></strong></a>
   </div>
  </div>
  <a class="scroll" href="#projects">Scroll to explore<i></i></a>
@@ -20,7 +22,7 @@
 </section>
 <script>
 (()=>{
- if(new URLSearchParams(location.search).has('project'))return
+
  const film=document.getElementById('film'),scenes=Array.from(film.querySelectorAll('.scene')),ribbon=film.querySelector('.ribbon')
  const designs=[
  ['timer','Traffic light','#fb503a','#fff','555',0],
@@ -63,6 +65,7 @@
  let queued=false,position=-1,previousWidth=0,previousH=0,previousTab=null
  function paint(){
   queued=false
+  if(document.body.classList.contains('solo'))return
   const w=innerWidth,h=innerHeight,m=w<720
   const still=media.matches||document.documentElement.dataset.quiet==='true'
   // Read geometry once, before writing any styles.
@@ -124,7 +127,7 @@
  }
  function refresh(){if(!queued){queued=true;requestAnimationFrame(paint)}}
  addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh)
- document.querySelector('nav a[href="#process"]').onclick=e=>{e.preventDefault();const y=film.offsetHeight<=innerHeight+1?document.querySelector(".opening").offsetTop:film.offsetTop+(film.offsetHeight-innerHeight)*.41;scrollTo({top:y-40,behavior:'instant'})}
+ document.querySelector('nav a[href="#process"]').onclick=e=>{if(document.body.classList.contains('solo'))return;e.preventDefault();const y=film.offsetHeight<=innerHeight+1?document.querySelector(".opening").offsetTop:film.offsetTop+(film.offsetHeight-innerHeight)*.41;scrollTo({top:y-40,behavior:'instant'})}
  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-quiet']})
  const decorate=()=>{
   const tiles=document.querySelectorAll('.gallery .tile')
@@ -139,7 +142,7 @@
   watcher.disconnect()
  }
  const watcher=new MutationObserver(decorate);watcher.observe(document.querySelector('main'),{childList:true,subtree:true})
- addEventListener('pageshow',()=>document.querySelectorAll('.zoomPreview').forEach(n=>n.remove()))
+ addEventListener('catalogready',refresh)
  media.addEventListener('change',refresh)
  document.addEventListener('visibilitychange',refresh)
  addEventListener('DOMContentLoaded',refresh)

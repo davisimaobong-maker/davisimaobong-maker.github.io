@@ -68,7 +68,8 @@ export function TimerLab({src}:{src:string}){
  })
  return <div className="lab555">
  <style>{styles}</style>
- <div className="labTitle"><div><h2>Traffic light <em>prototype</em></h2><p>Hover to magnify. Tap a part to pin it, or choose its label below.</p></div>
+ <div className="labTitle"><div><h2>Traffic light <em>prototype</em></h2><p>I built this circuit on a breadboard, then moved it to vero board. Green changed to amber, but red stayed on. I intended only one LED to light at a time. The cause is still unconfirmed.</p>
+ <p><b>Simulated playback</b> · Illustrated board. Hover to magnify. Tap a part to pin it, or choose its label below.</p></div>
  <button onClick={clear} disabled={!pinned}>Unpin</button></div>
  <div className="station">
  <div className="bench">
