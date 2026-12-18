@@ -360,10 +360,10 @@ header .project-nav a:nth-child(n):is(:hover,[aria-current]){color:var(--surface
 .modes{gap:6px}.modes button,#prefs{font-size:12px;border:0;padding:8px 10px}
 .talk{background:#1838bb;color:white;text-decoration:none;padding:12px 20px;border-radius:30px;box-shadow:0 5px 18px #08298e30;font:500 13px Arial}
 .inverse .site-name{color:white}.inverse .talk{background:#fff;color:#141414}
-main>section#film{position:relative;margin:0;padding:0;width:100%;height:390vh;max-width:none}
+main>section#film{position:relative;margin:0;padding:0;width:100%;height:360vh;max-width:none}
 .screen{position:sticky;top:0;height:100vh;isolation:isolate;overflow:hidden}
-.screen:before,.screen:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 54% 50%,#33539e,#0b0c14 20%,#090a10 60%);opacity:var(--dark,0);z-index:-2}
-.screen:after{background:linear-gradient(#0c1125,#162960);opacity:var(--blue,0);z-index:-1}
+.screen .backdrop{content:"";position:absolute;inset:0;background:radial-gradient(circle at 54% 50%,#33539e,#0b0c14 20%,#090a10 60%);opacity:0;z-index:-2}
+.screen .blueSky{background:linear-gradient(#0c1125,#162960);opacity:0;z-index:-1}
 .scene{position:absolute;inset:0;opacity:0;text-align:center}
 .scene.first{opacity:1}
 .first h1,.scene h2,.profile h2,#projects h2,#skills h2,#experience h2,#contact h2,main h2,.caption h3{font:400 calc(3.8vw * var(--scale))/1.04 var(--serif);letter-spacing:-.025em}
@@ -374,7 +374,7 @@ main>section#film{position:relative;margin:0;padding:0;width:100%;height:390vh;m
 .scroll i:before{content:"";display:block;background:var(--accent);width:3px;height:7px;border-radius:4px;margin:4px auto}
 .ribbon{position:absolute;inset:0;pointer-events:none}
 .poster{position:absolute;top:0;left:0;display:block;pointer-events:auto;overflow:hidden;border-radius:8px;box-shadow:0 8px 16px #0002;transform-origin:center;background:var(--paper);color:var(--type)}
-.poster svg{display:block;width:100%}
+.poster img{display:block;width:100%}
 .poster:hover{outline:4px solid var(--accent)}
 .second,.fourth{text-align:left;padding:14vh 4.5vw}
 .second .index,.picker a{font:12px/1.5 monospace;color:var(--muted)}
@@ -396,7 +396,7 @@ main>section#projects{width:100%;max-width:none;margin:0;padding:18vh 4.5vw 12vh
 #projects .bar{position:absolute;right:5%;top:18vh}
 .gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}
 .gallery .tile{display:block;background:none;border:0;border-radius:0;overflow:visible}
-.preview{border-radius:12px;position:relative;transition:transform .45s,box-shadow .45s}
+.preview{border-radius:12px;position:relative;transition:transform .22s,box-shadow .22s}
 .preview:after{content:'↗';position:absolute;right:10px;bottom:10px;background:#101012dc;color:white;width:29px;height:29px;border-radius:50%;text-align:center;line-height:29px}
 .tile:hover .preview{transform:translateY(-7px);box-shadow:0 15px 34px #0c183f66}
 .caption{padding:11px 0;gap:5px}.caption h3{color:white;font:600 15px Arial;letter-spacing:-.02em}.caption small{color:#d9e2ff;font-size:10px;letter-spacing:.02em;order:2}
@@ -433,7 +433,7 @@ main>section#projects{margin-top:-43vh;z-index:5;border:0;padding-top:22vh;backg
 main>section#projects .bar{top:22vh}
 #projects:before{display:none}
 .printArt{position:absolute;inset:0;background:var(--paper);color:var(--type);transition:opacity .35s}
-.printArt svg{width:100%;height:100%;display:block}
+.printArt img{width:100%;height:100%;display:block}
 .tile:is(:hover,:focus-visible) .printArt{opacity:0}
 html[data-quiet=true] main>section#projects{margin-top:0;background:#243d81;padding-top:80px}
 @media(prefers-reduced-motion:reduce){main>section#projects{margin-top:0;background:#243d81;padding-top:80px}#projects .bar{position:static;margin-bottom:15px}}
@@ -443,8 +443,8 @@ html[data-quiet=true] main>section#projects{margin-top:0;background:#243d81;padd
 .first h1{line-height:1.07}
 .first span{margin:4.6vh auto}
 #film .screen{background:var(--bg)}
-#film .screen:before{z-index:-2}
-#film .screen:after{z-index:-1}
+#film .screen .nightSky{z-index:-2}
+#film .screen .blueSky{z-index:-1}
 html[data-quiet=true] #projects .bar{position:static;margin-bottom:15px}
 @media(max-width:760px){.first h1{font-size:11vw}.first span{margin:3vh auto}}
 }
@@ -470,7 +470,7 @@ nav.project-nav{backdrop-filter:none;background:var(--surface)}
 .first .coverCopy h1{position:static;transform:none;letter-spacing:-.038em;font-size:min(8.7vw,14vh);line-height:1.05;margin:1.2vh 0 3.7vh}
 .equipment{display:grid;width:min(84vw,103vh,1250px);grid-template-columns:31fr 35fr 34fr;gap:5%;align-items:end}
 .equipment a{display:flex;flex-direction:column;align-items:center;min-width:0;color:var(--ink);text-decoration:none;gap:2.2vh;border-radius:16px}
-.equipment i{display:block;width:100%;background-image:url('./equipment.webp');background-size:auto 100%;background-repeat:no-repeat;filter:drop-shadow(0 14px 10px #0002);transition:transform .42s cubic-bezier(.2,.8,.25,1)}
+.equipment i{display:block;width:100%;background-image:url('./equipment.webp');background-size:auto 100%;background-repeat:no-repeat;transition:transform .19s cubic-bezier(.2,.8,.25,1)}
 .equipment a:first-child i{aspect-ratio: .929;background-position:left}
 .equipment a:nth-child(2) i{aspect-ratio:1.05;background-position:47.7%}
 .equipment a:last-child i{aspect-ratio:1.017;background-position:right}
@@ -502,7 +502,7 @@ header{padding:8px 4%}nav.project-nav{top:6px}
 html{scroll-behavior:auto}
 .gallery .tile:not(:hover):not(:focus-visible) .preview:has(.printArt) canvas{display:none}
 .poster{box-shadow:none}
-.screen:before,.screen:after{will-change:opacity}
+.screen .backdrop{will-change:opacity}
 }
 .path button .plate{display:grid;text-align:center;align-items:center;margin:8px 0 16px;font:500 clamp(10px,1.1vw,14px) system-ui;letter-spacing:0;text-transform:none}
 .plate svg{display:block;width:100%;max-height:150px;margin:0 auto 6px;background:radial-gradient(#8095c633 1px,transparent 1px) center/14px 14px;border-radius:8px}
@@ -585,6 +585,9 @@ main .selected h2:focus,#film h1:focus{outline:none}
  .first .scroll{bottom:1.5%}
 }
 .inspector{scroll-margin-top:115px}
+/* Bound transformed poster overflow inside the fixed-size viewport. */
+#film .ribbon{contain:strict;overflow:clip}
+#film .screen{overflow:clip}
 </style><link rel="modulepreload" href="./portfolio.js"></head><body id="top"><script>
 (()=>{
  const ids=['timer','arduino','motor','transformer','pendulum','motion','generator','solar','am','circuit']
@@ -638,6 +641,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 <main><section id="film" aria-label="Introduction">
 <span id="process"></span><div class="screen">
+<div class="backdrop nightSky"></div><div class="backdrop blueSky"></div>
 <div class="scene first">
  <div class="coverCopy">
   <div class="discipline">Electrical &amp; Electronics Engineering</div>
@@ -678,8 +682,18 @@ document.addEventListener('DOMContentLoaded',()=>{
  const a=document.createElement('a')
  a.href='?project='+key;a.hidden=true;a.className='poster';a.tabIndex=-1
  a.setAttribute('aria-label',name);a.style.setProperty('--paper',bg);a.style.setProperty('--type',ink)
+ const art=artwork[k]
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" color="'+ink+'" viewBox="0 0 320 200" aria-hidden="true"><g stroke="currentColor" opacity=".75" stroke-width="1.5" fill="none">'+art+'</g><text x="13" y="22" fill="currentColor" font-family="Arial" font-size="10">'+String(k+1).padStart(2,'0')+' / '+name.toUpperCase()+'</text><text x="10" y="174" fill="currentColor" stroke="'+bg+'" stroke-width="3" paint-order="stroke" font-size="'+(word.length>6?62:79)+'" font-weight="bold" letter-spacing="-4" font-family="Arial">'+word+'</text></svg>'
+ // Isolate SVG text layout from the animated scale and rotation.
+ const image=new Image()
+ image.alt=''
+ image.draggable=false
+ image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ a.append(image)
+ ribbon.append(a);return a
+ }
  const seq=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
- const art=[
+ const artwork=[
  '<path d="M30 0v73l50 50v77M62 0v62l42 42v96M95 0v50l36 36v114"/>'+seq(3,j=>'<circle cx="'+(195+38*j)+'" cy="57" r="15" fill="'+['#71112c','#ffdf51','#3cfa87'][j]+'"/>'),
  seq(19,j=>'<path d="M-10 '+(170+j*4)+'Q190 '+(140-j*12)+' 340 '+(35+j*5)+'"/>'),
  seq(30,j=>'<ellipse transform="rotate('+j*6+' 244 108)" cx="244" cy="108" rx="104" ry="44"/>'),
@@ -689,22 +703,33 @@ document.addEventListener('DOMContentLoaded',()=>{
  seq(13,j=>'<path d="M-5 '+(100+j*6)+'q80 -174 165 0t165 0"/>'),
  '<circle cx="235" cy="81" r="58" fill="#ffae24"/>'+seq(10,j=>'<path d="M0 '+(123+j*10)+'l330 -32"/>')+seq(14,j=>'<path d="M'+j*30+' '+(123-j*3)+'l-64 110"/>'),
  '<polyline points="'+seq(321,j=>j+','+(100+Math.cos(j*.32)*(46+39*Math.cos(j*.045)))+' ')+'"/>',
- seq(8,j=>'<path d="M'+(j*47)+' 205v-83l23 -23v-90"/><circle cx="'+(j*47+23)+'" cy="9" r="6"/>')][k]
- a.innerHTML='<svg viewBox="0 0 320 200" aria-hidden="true"><g stroke="currentColor" opacity=".75" stroke-width="1.5" fill="none">'+art+'</g><text x="13" y="22" fill="currentColor" font-family="Arial" font-size="10">'+String(k+1).padStart(2,'0')+' / '+name.toUpperCase()+'</text><text x="10" y="174" fill="currentColor" stroke="'+bg+'" stroke-width="3" paint-order="stroke" font-size="'+(word.length>6?62:79)+'" font-weight="bold" letter-spacing="-4" font-family="Arial">'+word+'</text></svg>'
- ribbon.append(a);return a
- }
+ seq(8,j=>'<path d="M'+(j*47)+' 205v-83l23 -23v-90"/><circle cx="'+(j*47+23)+'" cy="9" r="6"/>')]
+
  const cards=Array.from({length:12},(_,i)=>tile(designs[i%10],i))
  const picker=film.querySelector('.picker')
  designs.forEach(([key,name])=>{const a=document.createElement('a');a.href='?project='+key;a.textContent=name;picker.append(a)})
  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)}
  const media=matchMedia('(prefers-reduced-motion: reduce)')
  const nav=Array.from(document.querySelectorAll('.project-nav a'))
+ const tracks=[]
+ // Let the compositor follow native scrolling. Older engines use the same poses directly.
+ let timeline=null
+ if(window.ViewTimeline&&CSS.supports('animation-range: contain')&&CSS.px){
+  try{timeline=new ViewTimeline({subject:film,axis:'block',inset:[CSS.px(0),CSS.px(0)]})}catch{}
+ }
+ const backgrounds=film.querySelectorAll('.backdrop')
+ const fades=[...scenes,...backgrounds]
+ const opacityAt=t=>[1-ease((t-.25)/.53),ease((t-1.4)/.4)-ease((t-2.55)/.45),ease((t-2.83)/.36)-ease((t-3.64)/.38),ease((t-3.85)/.32)-ease((t-4.72)/.28),ease((t-3.68)/.44),ease((t-4.33)/.49)]
+ const options={timeline,rangeStart:'contain 0%',rangeEnd:'contain 100%',fill:'both'}
+ let fading=[]
+
  let targets
- let queued=false,position=-1,previousWidth=0,previousH=0,previousTab=null
+ const viewport=film.querySelector('.screen')
+ let lastStill=null,queued=false,position=-1,previousWidth=0,previousH=0,previousW=0,previousTab=null
  function paint(){
   queued=false
   if(document.body.classList.contains('solo'))return
-  const w=innerWidth,h=innerHeight,m=w<720
+  const w=viewport.clientWidth,h=viewport.clientHeight,m=w<720
   const still=media.matches||document.documentElement.dataset.quiet==='true'
   // Read geometry once, before writing any styles.
   const bounds=film.getBoundingClientRect()
@@ -719,19 +744,56 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.body.classList.toggle('inverse',target>3.9&&bounds.bottom>0||over.top<=40&&over.bottom>40)
   if(bounds.bottom<0||document.hidden){position=-1;return}
   const width=Math.min(w*(m?.5:.37),h*.82)
-  const changed=width!==previousWidth||h!==previousH
-  if(!changed&&position===target)return
+  const changed=width!==previousWidth||h!==previousH||w!==previousW
+  if(!changed&&position===target&&still===lastStill)return
+  lastStill=still
   position=target
   if(changed){
-   previousWidth=width;previousH=h
+   previousWidth=width;previousH=h;previousW=w
    cards.forEach(a=>a.style.width=width+'px')
   }
   const t=position
-  const show=[1-ease((t-.25)/.53),ease((t-1.4)/.4)-ease((t-2.55)/.45),ease((t-2.83)/.36)-ease((t-3.64)/.38),ease((t-3.85)/.32)-ease((t-4.72)/.28)]
-  scenes.forEach((s,i)=>{s.style.opacity=show[i];s.inert=show[i]<.5;s.style.pointerEvents=show[i]>.5?'auto':'none'})
-  film.querySelector(".screen").style.setProperty('--dark',ease((t-3.68)/.44))
-  film.querySelector(".screen").style.setProperty('--blue',ease((t-4.33)/.49))
+  if(still&&fading.length){
+   fading.forEach(track=>track.cancel())
+   fading=[]
+  }
+  if(!still&&timeline&&!fading.length){
+   const stops=Array.from({length:81},(_,j)=>opacityAt(j/16))
+   fading=fades.map((node,i)=>node.animate({opacity:stops.map(values=>values[i])},options))
+  }
+  opacityAt(t).forEach((value,i)=>{
+   const node=fades[i]
+   if(still||!timeline)node.style.opacity=value
+   if(i>=scenes.length||node.inert===(value<.5)&&node.style.pointerEvents)return
+   node.inert=value<.5
+   node.style.pointerEvents=value>.5?'auto':'none'
+  })
   cards.forEach((a,i)=>{
+   if(still){a.hidden=true;tracks[i]?.cancel();tracks[i]=null;return}
+   if(changed||a.hidden||timeline&&!tracks[i]){
+    a.hidden=false
+    if(timeline){
+     tracks[i]?.cancel()
+     const frames=Array.from({length:81},(_,j)=>{
+      const {transform,opacity}=pose(j/16,i,w,h,width,m)
+      return {transform,opacity}
+     })
+     tracks[i]=a.animate(frames,options)
+    }
+   }
+   const frame=timeline?null:pose(t,i,w,h,width,m)
+   if(frame){
+    a.style.transform=frame.transform
+    a.style.opacity=frame.opacity
+   }
+   const clickable=t>.065&&t<4.66
+   const layer=t<1.4?Math.round(8*Math.exp(-Math.pow((i-5.5)*.53+(t-.88)*6,2)*.33)):t<2.9?Math.round(5*Math.exp(-Math.pow(i-5.5+(t-2.13)*6,2)*1.3)):i
+   if(a.style.zIndex!==String(layer))a.style.zIndex=layer
+   const hit=clickable?'auto':'none'
+   if(a.style.pointerEvents!==hit)a.style.pointerEvents=hit
+  })
+ }
+ function pose(t,i,w,h,width,m){
    let x,y,z,ry=0,rz=0,alpha=1
    const d=i-5.5
    const curve=d*.53+(t-.88)*6
@@ -739,7 +801,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    const sweep=ease((t-.15)/.71)
    if(t<.86){
     x=x*sweep+(20+i*4+t*19)*(1-sweep)
-    y=y*sweep+(116+i*6-170*t+Math.sin(i*.3)*9)*(1-sweep)
+    y=y*sweep+(103+i*6-151*t+Math.sin(i*.3)*9)*(1-sweep)
    }
    z=.22+.81*Math.exp(-curve*curve*.33)
    ry=-Math.max(-54,Math.min(54,curve*19))
@@ -755,13 +817,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    alpha=ease(t/.16)*(1-ease((t-4.4)/.42))*(1-ease((t-3.7)/.4)*clamp((47-x)/14)*.89)
    const px=w*x/100,py=h*y/100,margin=width*z*.9
    const outside=alpha<.002||px< -margin||px>w+margin||py< -margin||py>h+margin
-   if(a.hidden!==outside)a.hidden=outside
-   if(outside)return
-   a.style.pointerEvents=alpha<.35?'none':'auto'
-   a.style.opacity=alpha.toFixed(3)
-   a.style.zIndex=String(Math.round(8*z))
-   a.style.transform='translate3d('+(px-width/2).toFixed(2)+'px,'+(py-width*.3125).toFixed(2)+'px,0) scaleX('+Math.cos(ry*Math.PI/180).toFixed(3)+') rotate('+rz.toFixed(2)+'deg) scale('+z.toFixed(4)+')'
-  })
+   const transform='translate3d('+(px-width/2).toFixed(2)+'px,'+(py-width*.3125).toFixed(2)+'px,0) scaleX('+Math.cos(ry*Math.PI/180).toFixed(3)+') rotate('+rz.toFixed(2)+'deg) scale('+z.toFixed(4)+')'
+   return {transform,opacity:outside?0:alpha.toFixed(3)}
  }
  function refresh(){if(!queued){queued=true;requestAnimationFrame(paint)}}
  addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh)
