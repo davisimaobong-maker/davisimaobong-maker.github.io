@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import {SkillNote,summaries} from "./SkillNotes"
 import {Diagram} from "./Diagrams"
 import {useEffect,useState,useRef} from 'react'
 import {flushSync} from 'react-dom'
@@ -72,7 +73,7 @@ function Walkthrough({id}:{id:string}){
 const examples:Record<string,string>={"Arduino I/O":"arduino","Arduino IDE":"arduino",Sensors:"motion",Automation:"motion","Embedded systems":"arduino","555 timers":"timer","AC/DC circuit analysis":"circuit",Transformers:"transformer",Motors:"motor","Three-phase AC":"motor",Generators:"generator","Generator assembly":"generator","Solar PV":"solar","Power systems":"solar","Communication systems":"am","System modelling":"pendulum","AI circuit evaluation":"circuit"}
 function Skills(){
  return <>{skills.map(([group,items,id])=><div key={group} className="skills-group">
- <h3>{group}</h3><ul>{items.map(item=><li key={item}>{examples[item]?<a href={url(examples[item])+'#reference'}>{item} ↗</a>:item}</li>)}</ul>
+ <h3>{group}</h3><p className="skillIntro">{summaries[group]}</p><ul>{items.map(item=><li key={item}>{examples[item]?<a href={url(examples[item])+'#reference'}>{item} ↗</a>:<SkillNote name={item}/>}</li>)}</ul>
  <a href={url(id)}>{title(id)}　↗</a></div>)}</>
 }
 function mount(parent:Element,element:React.ReactNode,first=false){

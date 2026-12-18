@@ -241,3 +241,19 @@ main .selected h2:focus,#film h1:focus{outline:none}
 /* Bound transformed poster overflow inside the fixed-size viewport. */
 #film .ribbon{contain:strict;overflow:clip}
 #film .screen{overflow:clip}
+.skills-group .skillIntro{font:400 15px/1.55 system-ui;margin:12px 0 18px}
+.skills-group li:has(.skillOpen){padding:0}
+.skills-group li .skillOpen{border:0;background:none;color:var(--ink);font:inherit;padding:7px 10px;min-height:36px;cursor:pointer}
+.skillOpen span,.skillSheet small,.skillSheet a{color:var(--accent)}
+.skillOpen:hover,.skillOpen:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+dialog.skillSheet{width:min(94vw,520px);padding:clamp(15px,4vw,26px);max-height:88dvh;overscroll-behavior:contain;text-align:left;box-sizing:border-box}
+.skillSheet h3{font:400 clamp(28px,4vw,38px)/1.05 var(--serif);margin:12px 26px 18px 0}
+.skillSheet small{font:600 12px system-ui}
+.skillSheet form button{padding:0;font-size:24px;width:40px;height:40px}
+.skillArt{display:block;width:100%;border-radius:13px;background:radial-gradient(#ffffff17 1px,transparent 1px) center/16px 16px,#111f35;margin-bottom:8px}
+.skillArt text{font:500 16px system-ui}
+.skillViews{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.skillViews button{font:600 14px system-ui;padding:9px 6px;min-height:44px}
+.skillSheet p{font:400 16px/1.5 system-ui;min-height:7.5em;margin:14px 0}
+.skillSheet a{font:600 14px system-ui}
+@media(pointer:coarse){.skills-group li .skillOpen{min-height:44px}}

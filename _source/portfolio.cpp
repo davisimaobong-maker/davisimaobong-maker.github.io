@@ -93,5 +93,6 @@ document.querySelectorAll('.labcheck button').forEach(button=>{
  page.erase(bio,story.size());
  story.replace(story.find("id=\"about\""),10,"id=\"story\"");
  page.insert(page.find("<section class=\"opening\">"),story);
+ replace("Selected projects: 2024–present","Selected projects: 2024–2026");
  cout<<page;
 }
