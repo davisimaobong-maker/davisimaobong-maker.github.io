@@ -122,4 +122,58 @@ document.addEventListener('click',()=>{draw();wake()})
   let pending=false;function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;highlight();});}}
   size();highlight();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{size();schedule();});window.addEventListener('hashchange',schedule);if('ResizeObserver' in window)new ResizeObserver(()=>{size();schedule();}).observe(header);
 })();
-</script></body></html>
+</script>
+<script>
+(() => {
+  function setUpDeck(sectionId, trackSelector, label) {
+    const track = document.querySelector(trackSelector);
+    if (!track || track.children.length < 2) return;
+
+    const deck = document.createElement('div');
+    deck.className = 'card-deck';
+    track.before(deck);
+    deck.append(track);
+    track.classList.add('deck-track');
+    track.id = sectionId + '-cards';
+
+    const controls = document.createElement('div');
+    controls.className = 'deck-nav';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', label + ' navigation');
+    const previous = document.createElement('button');
+    const next = document.createElement('button');
+    const progress = document.createElement('output');
+    progress.setAttribute('aria-live', 'polite');
+    for (const [button, text, symbol] of [[previous, 'Previous', '←'], [next, 'Next', '→']]) {
+      button.type = 'button';
+      button.textContent = symbol;
+      button.setAttribute('aria-label', text + ' ' + label + ' card');
+      button.setAttribute('aria-controls', track.id);
+    }
+    controls.append(previous, progress, next);
+    deck.append(controls);
+
+    let active = 0;
+    function update() {
+      const cards = [...track.children];
+      active = (active + cards.length) % cards.length;
+      const before = (active + cards.length - 1) % cards.length;
+      const after = (active + 1) % cards.length;
+      cards.forEach((card, index) => {
+        const selected = index === active;
+        card.dataset.deckPosition = selected ? 'active' : index === before ? 'before' : index === after ? 'after' : 'hidden';
+        card.inert = !selected;
+      });
+      progress.value = (active + 1) + ' / ' + cards.length;
+    }
+    previous.addEventListener('click', () => { active--; update(); });
+    next.addEventListener('click', () => { active++; update(); });
+    new MutationObserver(update).observe(track, { childList: true });
+    update();
+  }
+
+  setUpDeck('experience', '#experience .timeline', 'experience');
+  setUpDeck('skills', '#skills .skills-grid', 'skills');
+})();
+</script>
+</body></html>
