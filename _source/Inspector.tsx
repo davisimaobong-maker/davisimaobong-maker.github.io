@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import {photos,partPhotos,systemPhotos,PhotoImage,PhotoCredit} from './InspectionPhotos'
 
 // Coordinates refer to the same 600 × 300 drawing as the visible markers.
 type Point=[number,number,string,string]
@@ -106,10 +107,14 @@ const maps:Record<string,MapSpec>={
 
 export function Inspector({id}:{id:string}){
  const {art,parts}=maps[id]
+ const [view,setView]=useState<'photos'|'diagram'>('photos')
  const [hover,preview]=useState(0)
  const [pin,lock]=useState<number|null>(null)
  const active=pin??hover
- const [x,y]=parts[active]
+ const photoFor=(i:number)=>photos[partPhotos[id][i]??'']
+ const selectedPhoto=photoFor(active)
+ const overview=photos[systemPhotos[id]]
+ const closeup=(i:number,className:string)=>{const [px,py]=parts[i];return <svg className={className} aria-hidden="true" viewBox={[px-92,py-52,184,104].join(' ')} fill="none" stroke="#b6dafa" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{art}</svg>}
  const events=(i:number)=>({
   onPointerEnter:(e:React.PointerEvent)=>{if(e.pointerType!=='touch')preview(i)},
   onFocus:()=>preview(i),onClick:()=>{preview(i);lock(pin===i?null:i)},
@@ -117,15 +122,28 @@ export function Inspector({id}:{id:string}){
  })
  return <section className="inspector" id="inspector" onKeyDown={e=>{if(e.key==='Escape')lock(null)}}>
   <h3>Inspect the {id==='generator'?'rotor and stator':id==='arduino'?'Arduino signal path':id==='am'?'signal path':id==='pendulum'?'pendulum':'system'}</h3>
-  <p>Concept diagram · Hover or focus to preview. Select a part to pin it. Select again or press Escape to release.</p>
+  <p>{view==='photos'?'Component references':'Concept diagram'} · Hover or focus to preview. Select a part to pin it. Select again or press Escape to release.</p>
+  <div className="inspectViews" role="group" aria-label="Inspection view">
+   <button type="button" aria-pressed={view==='photos'} onClick={()=>setView('photos')}>Equipment &amp; signals</button>
+   <button type="button" aria-pressed={view==='diagram'} onClick={()=>setView('diagram')}>System diagram</button>
+  </div>
+  {view==='photos'&&<p className="referenceNote">Real reference photographs and schematic close-ups. These are illustrative examples, not photographs of my builds. Select a component to examine its role in this model.</p>}
   <div className="inspectGrid">
-   <div className="drawing">
+   {view==='photos'?<div className="photoDiagram" aria-label="Selectable components">
+    {parts.map(([, ,label],i)=>{const item=photoFor(i);return <button key={label} {...events(i)} aria-label={label}>
+     <span className="photoFrame">{item?<PhotoImage item={item} thumb/>:closeup(i,'signalThumb')}</span>
+     <span className="photoLabel"><b>{i+1}</b> {label}</span><span className="photoKind">{item?'Reference image':'Schematic detail'}</span>
+    </button>})}
+   </div>:<div className="drawing">
     <svg viewBox="0 0 600 300" aria-hidden="true" fill="none" stroke="#b6dafa" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{art}</svg>
     {parts.map(([x,y,label],i)=><button key={label} {...events(i)} style={{left:x/6+'%',top:y/3+'%'}} aria-label={label}>{i+1}</button>)}
-   </div>
-   <div id="partInfo" aria-live="polite" aria-atomic="true"><svg className="partLens" aria-hidden="true" viewBox={[x-92,y-52,184,104].join(' ')} fill="none" stroke="#b6dafa" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">{art}</svg>
-   <small>{pin===null?'Preview':'Pinned'} · 0{active+1}</small><h4>{parts[active][2]}</h4><p>{parts[active][3]}</p></div>
+   </div>}
+   <div id="partInfo" aria-live="polite" aria-atomic="true">
+   {view==='photos'&&selectedPhoto?<div className="physicalFrame"><PhotoImage item={selectedPhoto}/></div>:closeup(active,'partLens')}
+   
+   <small>{pin===null?'Preview':'Pinned'} · 0{active+1}</small><h4>{parts[active][2]}</h4><p>{parts[active][3]}</p>{view==='photos'&&selectedPhoto&&<PhotoCredit item={selectedPhoto}/>}</div>
   </div>
+  {view==='photos'&&overview&&<details className="systemPhoto"><summary>View the complete reference equipment</summary><div className="physicalFrame"><PhotoImage item={overview}/></div><PhotoCredit item={overview}/></details>}
   <div className="partList">{parts.map(([, ,label],i)=><button key={label} {...events(i)}>{i+1} · {label}</button>)}</div>
  </section>
 }

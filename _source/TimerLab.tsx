@@ -1,6 +1,7 @@
 import {useEffect,useState,type CSSProperties} from 'react'
 import {groups,parts,pinNames,type Part} from './components'
 import styles from './timer.css?inline'
+import {photos,PhotoImage,PhotoCredit} from './InspectionPhotos'
 
 const W=887,H=443.5
 const stages=['Go','Caution','Stop']
@@ -60,6 +61,7 @@ export function TimerLab({src}:{src:string}){
   const timer=setInterval(()=>change(n=>(n+1)%count),3000)
   return ()=>clearInterval(timer)
  },[playing,count])
+ const reference=photos[({'Timers':'timer','Resistors':'resistor','Capacitors':'capacitor','LEDs':'led','Power & I/O':'wire','Board':'breadboard'} as Record<string,string>)[active.group]]
  const buttons=(p:Part)=>({
   type:'button' as const,'aria-label':p.id+' · '+p.name,'aria-pressed':pinned===p,
   'data-active':active===p,'aria-controls':'inspection',
@@ -93,6 +95,7 @@ export function TimerLab({src}:{src:string}){
  <p>{active.description}</p><p>{active.check}</p>
  {active.group==='Timers'&&<details><summary>Eight timer pins</summary><ol>{pinNames.map(n=><li key={n}>{n}</li>)}</ol></details>}
  {active.group==='LEDs'&&<strong>{lit(active.id)?'Lit':'Off'} · {stages[phase]} phase</strong>}
+ {reference&&<div className="timerReference"><div className="physicalFrame"><PhotoImage item={reference}/></div><PhotoCredit item={reference}/><small>Component example, not my original bench photo.</small></div>}
  </div>
  </div>
  <div className="parts">{groups.map(g=><div key={g}><small>{g}</small><div>{parts.filter(p=>p.group===g).map(p=><button key={p.id} {...buttons(p)}>{p.id}</button>)}</div></div>)}</div>
