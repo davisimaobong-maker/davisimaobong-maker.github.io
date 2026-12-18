@@ -42,7 +42,7 @@ export const stories:Record<string,Story>={
  ['Power','At 18 V the current reaches 2 A. Multiplying 18 V by 2 A gives 36 W, four times the power at 9 V.']]}
 }
 export const skills:[string,string[],string][]=[
- ['Software & simulation',['Python','MATLAB','Simulink','System modelling','Software development'],'pendulum'],
+ ['Software & simulation',['Python','MATLAB','Simulink','System modelling','Software development','Avid Pro Tools'],'pendulum'],
  ['Embedded systems & control',['Arduino I/O','Arduino IDE','Sensors','Relays','Automation','Embedded systems'],'arduino'],
  ['Circuits & electronics',['AC/DC circuit analysis','555 timers','Breadboard & vero board','Proteus','Electrical testing','Troubleshooting'],'timer'],
  ['Power & electrical machines',['Power systems','Transformers','Motors','Three-phase AC','Generators','Solar PV','Inverters & batteries'],'solar'],

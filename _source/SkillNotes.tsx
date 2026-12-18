@@ -11,6 +11,7 @@ export const summaries:Record<string,string>={
 type Note=[string,string,string,string,string,string]
 // Topic, related project, then two selectable views with explanations.
 const notes:Record<string,Note>={
+ 'Avid Pro Tools':['Audio editing and mixing','am','Edit a clip','I use Avid Pro Tools for audio work. In this example, the highlighted region marks a clip on the timeline. Trimming its edges changes where playback starts and ends.','Mix tracks','A mix combines tracks at different levels. Here the second track is quieter, leaving room for the first. These waveforms are illustrations, not a recording.'],
  Python:['Checking a switching threshold','arduino','2.4 V','I use Python to check calculations against expected behaviour. In this example, a 10-bit converter with a 5 V reference returns 491 counts. The output stays off.','2.5 V','At the threshold the result is exactly 512. This test catches a subtle programming mistake. Using > instead of >= would leave the output off.'],
  MATLAB:['Comparing pendulum periods','pendulum','0.5 m','I used MATLAB to study pendulum motion. With a small release angle, a half-metre pendulum takes about 1.42 seconds for a complete swing.','2 m','Quadrupling the length doubles the ideal period to about 2.84 seconds. Both plots use the same time scale so the difference is easy to see.'],
  Simulink:['Modelling motion with feedback','pendulum','Forward path','In a pendulum model, integrating angular acceleration gives angular velocity. Integrating again gives the angle. A scope displays the changing angle over time.','Feedback','The angle feeds back into the calculation of gravitational acceleration along the arc. A damping term also depends on angular velocity. The loop shows the angle feedback path.'],
@@ -39,6 +40,18 @@ function Illustration({name,b}:{name:string,b:boolean}){
  const group=(n:number,fn:(i:number)=>React.ReactNode)=>Array.from({length:n},(_,i)=><g key={i}>{fn(i)}</g>)
  const art=()=>{
  switch(name){
+ case 'Avid Pro Tools':return <>
+  {group(2,i=><g>
+   {box(47,20+i*59,292,49)}
+   {label(24,50+i*59,'T'+(i+1))}
+   {group(66,j=>{
+    const amplitude=(b && i === 1 ? 0.32 : 1)*(3+14*Math.pow(Math.sin(j*.22+i),2)*Math.abs(Math.cos(j*1.7)))
+    return line('M'+(56+j*4.2)+' '+(44+i*59-amplitude)+'v'+(2*amplitude),i?'#69dfc3':ink)
+   })}
+  </g>)}
+  {!b&&<rect x="115" y="17" width="126" height="55" fill="#ffc15b33" stroke={gold}/>}
+  {label(180,154,b?'Track 2 · lower level':'Track 1 · selected clip',gold)}
+ </>
  case 'Python':return <>{label(180,35,'min(1023, int(v / 5 * 1024))',gold)}{box(20,62,88,46)}{label(64,91,b?'2.5 V':'2.4 V')}{line('M108 85h28m88 0h28')}{box(136,62,88,46)}{label(180,91,b?'512':'491')}{ring(273,85,21,b?'#38bd88':'#263950')}{label(323,91,b?'ON':'OFF')}{label(180,146,'ON if count >= 512')}</>
  case 'MATLAB':return <>{line('M34 22V132H340M34 75H340')}{line('M'+Array.from({length:307},(_,i)=>[34+i,75-42*Math.cos(2*Math.PI*i*4/306/(b?2.837:1.419))].join(',')).join('L'),gold)}{label(38,154,'0 s')}{label(326,154,'4 s')}{label(182,21,'Angle vs time')}</>
  case 'Relays':return <>{box(24,50,74,62)}{group(5,i=>line('M'+(37+i*12)+' 60v42',b?gold:ink))}{line('M98 81h35M130 115h40M270 44h62M270 115h62')}{line(b?'M170 115H270':'M170 115L270 44',gold)}{ring(170,115,5)}{ring(270,44,5)}{ring(270,115,5)}{label(61,139,'Coil')}{label(163,143,'COM')}{label(298,31,'NC')}{label(298,143,'NO')}</>
@@ -72,6 +85,6 @@ export function SkillNote({name}:{name:string}){
  <small>Illustrative example</small>
  <div className="skillViews">{[first,last].map((label,i)=><button key={label} aria-pressed={second===!!i} onClick={()=>choose(!!i)}>{label}</button>)}</div>
  <p aria-live="polite">{second?right:left}</p>
- <a href={'?project='+project} onClick={()=>dialog.current?.close()}>Explore a related project ↗</a>
+ <a href={'?project='+project} onClick={()=>dialog.current?.close()}>{name==='Avid Pro Tools'?'Explore signal waveforms':'Explore a related project'} ↗</a>
  </dialog></>
 }
