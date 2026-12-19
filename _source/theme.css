@@ -367,3 +367,51 @@ html[data-quiet=true] :is(.tile,.equipment i,.preview,.preview>*,.boardLink img,
   #skills .deck-track>[data-deck-position]{display:block;position:static;width:auto;margin:0 0 12px;opacity:1!important;box-shadow:none}
   #skills .deck-nav,#resume .resume-panel{display:none}
 }
+
+/* Motion treatments for selected work, experience and project controls */
+#global,#pplay{display:none!important}
+#experience .card-deck,.workshop-feature{
+  border:1px solid var(--edge);border-radius:26px;
+  background:
+    radial-gradient(circle at 12% 17%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 35%),
+    radial-gradient(circle at 90% 88%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 37%),
+    var(--surface);
+}
+#experience .deck-track > [data-deck-position="active"]{border-radius:22px}
+.workshop-feature{
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  align-items:center;gap:clamp(16px,4vw,36px);margin:20px 0 28px;padding:clamp(16px,4vw,36px);
+  box-shadow:0 18px 42px #0002;
+}
+.workshop-feature h3{margin:.35em 0;font-size:clamp(1.25rem,2.6vw,2rem);line-height:1.2}
+.workshop-feature figure{margin:0;overflow:hidden;border-radius:16px;border:1px solid var(--edge);background:var(--surface)}
+.workshop-feature img{display:block;width:100%;height:auto}
+.workshop-feature figcaption{padding:9px 12px;font-size:.78em;color:var(--ink)}
+.workshop-details summary{cursor:pointer;color:var(--accent);font-weight:650}
+.workshop-details li+li{margin-top:8px}
+.route a,.tools button,.lab555 button,.path button,.labcheck button,
+#timer .log summary,#timer .log h3,.workshop-details summary{
+  border:1px solid var(--edge);border-radius:14px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface));
+  box-shadow:inset 0 1px 1px #fff3,0 5px 15px #0001;
+  color:var(--ink);padding:10px 13px;line-height:1.35;
+}
+.route a{max-width:100%;overflow-wrap:anywhere}
+.route a:focus-visible,.tools button:focus-visible,.workshop-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:650px){
+  .workshop-feature{grid-template-columns:minmax(0,1fr)}
+  .route{gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-quiet="true"]) :is(.workshop-feature,.contact-panel,.resume-panel,.route,.selected .tools,.selected .lab555,.selected .log,.selected .walk){
+    animation:portfolio-rise .4s cubic-bezier(.2,.8,.2,1) both;
+  }
+  html:not([data-quiet="true"]) :is(.route a,.tools button,.lab555 button,.path button,.labcheck button,#timer .log summary,.portfolio-action,.workshop-details summary){
+    transition:translate .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  html:not([data-quiet="true"]) :is(.route a,.tools button,.lab555 button,.path button,.labcheck button,#timer .log summary,.portfolio-action,.workshop-details summary):hover{
+    translate:0 -3px;border-color:var(--accent);box-shadow:0 9px 22px #0002;
+  }
+  html:not([data-quiet="true"]) .workshop-details[open] ul{animation:portfolio-rise .32s ease-out both}
+  @keyframes portfolio-rise{from{opacity:.4;translate:0 10px}to{opacity:1;translate:0 0}}
+}
