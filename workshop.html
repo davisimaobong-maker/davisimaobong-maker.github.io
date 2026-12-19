@@ -19,6 +19,10 @@
       <h1>Electronics workshop</h1>
       <p>How I troubleshoot laptops, assemble custom PCs by hand, and help customers choose gadgets that fit their needs.</p>
     </section>
+    <figure class="workshop-photo workshop-portrait">
+      <img src="./workshop-portrait.jpg" width="1536" height="1024" alt="Illustrated scene of Davis at an electronics bench working on an open smartphone with precision tools" decoding="async">
+      <figcaption>AI-generated scene based on my portrait and a repair-bench reference.</figcaption>
+    </figure>
     <section class="workshop-panel" aria-labelledby="walkthrough">
       <h2 id="walkthrough">From symptom to final check</h2>
       <p>Original motion graphic illustrating the workshop approach.</p>
@@ -30,6 +34,7 @@
       </figure>
       <nav class="workshop-jump" aria-label="Workshop sections">
         <a class="motion-action" href="#components">Explore RAM, RTX &amp; SSD <span aria-hidden="true">↓</span></a>
+        <a class="motion-action" href="#exploded-assembly">Explore exploded assembly <span aria-hidden="true">↓</span></a>
         <a class="motion-action" href="#diagnostics">Laptop diagnostics <span aria-hidden="true">↓</span></a>
         <a class="motion-action" href="#assembly">PC assembly <span aria-hidden="true">↓</span></a>
         <a class="motion-action" href="#gadgets">Gadget advice <span aria-hidden="true">↓</span></a>
@@ -83,6 +88,28 @@
         </details>
       </div>
     </section>
+    <section class="workshop-panel assembly-inspector" id="exploded-assembly" aria-labelledby="assembly-inspector-title" hidden>
+      <h2 id="assembly-inspector-title">Exploded assembly inspector</h2>
+      <p>Choose a device, spread its layers apart, and select a part to see how it fits. These are conceptual 3D models. Actual layouts and assembly order vary by model.</p>
+      <label class="assembly-device-label">Device <select id="assembly-device"></select></label>
+      <div class="assembly-layout">
+        <div class="assembly-viewport">
+          <div class="assembly-model" aria-hidden="true"></div>
+        </div>
+        <div class="assembly-sidebar">
+          <label class="assembly-slider">Layer spacing <input id="assembly-spacing" type="range" min="0" max="100" value="72"><output for="assembly-spacing">72%</output></label>
+          <div class="assembly-nav">
+            <button type="button" class="motion-action" data-assembly-step="-1" aria-label="Previous assembly part">←</button>
+            <output class="assembly-count" aria-live="polite"></output>
+            <button type="button" class="motion-action" data-assembly-step="1" aria-label="Next assembly part">→</button>
+          </div>
+          <div class="assembly-parts" role="group" aria-label="Assembly parts"></div>
+          <div class="assembly-description" aria-live="polite">
+            <h3></h3><p></p>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="workshop-panel workshop-steps" id="diagnostics">
       <h2>Laptop diagnostics</h2>
       <ol>
@@ -114,6 +141,7 @@
             <tr><td><a href="./workshop-poster.png">Workshop illustration</a></td><td>PNG · 960 × 540</td><td>Selected Work and video poster</td></tr>
             <tr><td><a href="./workshop-walkthrough.webm">Workshop walkthrough</a></td><td>WebM · 960 × 540 · silent</td><td>Illustrated diagnostics and assembly overview</td></tr>
             <tr><td><a href="./workshop-equipment.jpg">Gadgets, tools &amp; PC parts</a></td><td>JPEG · AI-generated</td><td>Workshop equipment overview</td></tr>
+            <tr><td><a href="./workshop-portrait.jpg">Repair-bench portrait</a></td><td>JPEG · AI-generated</td><td>Illustrated workshop introduction</td></tr>
           </tbody>
         </table>
       </div>

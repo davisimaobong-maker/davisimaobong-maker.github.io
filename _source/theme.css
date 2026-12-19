@@ -389,7 +389,7 @@ html[data-quiet=true] :is(.tile,.equipment i,.preview,.preview>*,.boardLink img,
 .workshop-feature figcaption{padding:9px 12px;font-size:.78em;color:var(--ink)}
 .workshop-details summary{cursor:pointer;color:var(--accent);font-weight:650}
 .workshop-details li+li{margin-top:8px}
-.route a,.tools button,.lab555 button,.path button,.labcheck button,
+.route a,.tools button,.lab555 button:not(.hot),.path button,.labcheck button,
 #timer .log summary,#timer .log h3,.workshop-details summary{
   border:1px solid var(--edge);border-radius:14px;
   background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface));
@@ -406,10 +406,10 @@ html[data-quiet=true] :is(.tile,.equipment i,.preview,.preview>*,.boardLink img,
   html:not([data-quiet="true"]) :is(.workshop-feature,.contact-panel,.resume-panel,.route,.selected .tools,.selected .lab555,.selected .log,.selected .walk){
     animation:portfolio-rise .4s cubic-bezier(.2,.8,.2,1) both;
   }
-  html:not([data-quiet="true"]) :is(.route a,.tools button,.lab555 button,.path button,.labcheck button,#timer .log summary,.portfolio-action,.workshop-details summary){
+  html:not([data-quiet="true"]) :is(.route a,.tools button,.lab555 button:not(.hot),.path button,.labcheck button,#timer .log summary,.portfolio-action,.workshop-details summary){
     transition:translate .2s ease,border-color .2s ease,box-shadow .2s ease;
   }
-  html:not([data-quiet="true"]) :is(.route a,.tools button,.lab555 button,.path button,.labcheck button,#timer .log summary,.portfolio-action,.workshop-details summary):hover{
+  html:not([data-quiet="true"]) :is(.route a,.tools button,.lab555 button:not(.hot),.path button,.labcheck button,#timer .log summary,.portfolio-action,.workshop-details summary):hover{
     translate:0 -3px;border-color:var(--accent);box-shadow:0 9px 22px #0002;
   }
   html:not([data-quiet="true"]) .workshop-details[open] ul{animation:portfolio-rise .32s ease-out both}
@@ -435,3 +435,5 @@ html[data-quiet=true] :is(.tile,.equipment i,.preview,.preview>*,.boardLink img,
   html:not([data-quiet="true"]) .heroActions a:is(:hover,:focus-visible)::after{animation:hero-sheen .55s ease-out}
   @keyframes hero-sheen{0%{opacity:0;transform:translateX(-14%)}45%{opacity:1}100%{opacity:0;transform:translateX(14%)}}
 }
+
+.lab555 .circuitView button.hot,.lab555 .circuitView button.hot:hover{translate:-50% -50%;transition:none;cursor:pointer}

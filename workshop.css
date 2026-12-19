@@ -76,8 +76,7 @@ footer{padding:8px 0 34px}
 .equipment-pin[data-part="part-ram"]{--x:42%;--y:85%}
 .equipment-pin[data-part="part-ssd"]{--x:61%;--y:79%}
 @media(prefers-reduced-motion:no-preference){
-  .equipment-pin{transition:scale .2s ease,box-shadow .2s ease}
-  .equipment-pin:is(:hover,:focus-visible){scale:1.1}
+  .equipment-pin{transition:background-color .16s ease,box-shadow .16s ease}
 }
 
 .equipment-pin[data-part="part-phones"]{--x:16%;--y:69%}
@@ -85,4 +84,38 @@ footer{padding:8px 0 34px}
 .equipment-pin[data-part="part-tv"]{--x:21%;--y:23%}
 .equipment-pin[data-part="part-tools"]{--x:77%;--y:18%}
 .equipment-pin-secondary{background:#14394c}
-@media(max-width:430px){.equipment-pin{min-width:38px;min-height:38px;padding:3px;font-size:.62rem}}
+@media(max-width:430px){.equipment-pin{min-width:42px;min-height:42px;padding:3px;font-size:.62rem}}
+
+
+.assembly-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.assembly-device-label,.assembly-slider{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-weight:650}
+.assembly-device-label select{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:8px 12px;font:inherit;max-width:100%}
+.assembly-viewport{overflow:hidden;position:relative;min-height:330px;aspect-ratio:1.27;border:1px solid #5473ab;border-radius:18px;background:radial-gradient(ellipse at 50% 75%,#21497c,#0c152c 70%);perspective:850px}
+.assembly-model{position:absolute;left:50%;top:61%;width:52%;height:37%;transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-25deg);transform-style:preserve-3d}
+.assembly-model[data-shape="phone"]{width:33%;height:55%}
+.assembly-model[data-shape="desktop"]{width:53%;height:43%}
+.assembly-layer{position:absolute;inset:0;border:2px solid #8daed0;border-radius:13px;background:linear-gradient(155deg,#6d8295,#172334 65%);box-shadow:0 5px 0 #162337;transform:translateZ(calc(var(--layer) * (2px + 33px * var(--spacing))));pointer-events:none}
+.assembly-layer[data-kind="board"]{inset:8% 6%;background:repeating-linear-gradient(90deg,#244e52 0 3px,#153036 3px 13px);border-color:#56999a}
+.assembly-layer[data-kind="board"] .assembly-surface{position:absolute;inset:27% 32%;background:#182438;border:2px solid #b4d3e8;box-shadow:0 0 0 5px #2c536b;border-radius:4px}
+.assembly-layer[data-kind="battery"]{inset:12% 16%;background:repeating-linear-gradient(90deg,#26384a 0 28%,#101e2f 28% 32%);border-color:#7d97ad}
+.assembly-layer[data-kind="ports"]{inset:25% 7%;background:repeating-linear-gradient(90deg,#26364c 0 11%,#9cadba 11% 14%,#2c3e54 14% 20%)}
+.assembly-layer[data-kind="camera"]{inset:6% 43% 42% 7%;border-color:#7295bf;background:radial-gradient(circle at 28% 30%,#152147 0 10%,#6985a7 12%,#14213a 16%,transparent 17%),radial-gradient(circle at 63% 31%,#152147 0 10%,#6985a7 12%,#14213a 16%,transparent 17%),radial-gradient(circle at 32% 68%,#162650 0 10%,#6985a7 12%,#14213a 16%,transparent 17%),#374a60}
+.assembly-layer[data-kind="cooling"]{inset:12% 8%;background:radial-gradient(circle at 27% 50%,#101d30 0 17%,#56728c 18% 23%,transparent 24%),radial-gradient(circle at 72% 50%,#101d30 0 17%,#56728c 18% 23%,transparent 24%),#253649}
+.assembly-layer[data-kind="modules"]{inset:26% 15%;background:repeating-linear-gradient(90deg,#254c45 0 13%,#15293b 13% 19%,#384e54 19% 25%)}
+.assembly-layer[data-kind="screen"]{background:linear-gradient(145deg,#4a87b766,#101d35ac);border-color:#afc9e9}
+.assembly-layer[data-selected]{outline:3px solid #75cbff;outline-offset:2px;box-shadow:0 0 19px #3fa5ff99}
+.assembly-sidebar{min-width:0}
+.assembly-slider input{min-width:80px;max-width:54%;accent-color:var(--blue)}
+.assembly-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}
+.assembly-nav button,.assembly-parts button{cursor:pointer;color:var(--ink);font:inherit}
+.assembly-parts{display:flex;flex-wrap:wrap;gap:7px}
+.assembly-parts button{min-height:42px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:7px 11px}
+.assembly-parts button[aria-pressed="true"]{background:#1f43b3;color:white;border-color:#86afff}
+.assembly-description{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:13px}
+.assembly-description h3,.assembly-description p{margin:0}
+.assembly-description p{margin-top:6px}
+.equipment-stage,.equipment-pin{overflow-anchor:none}
+@media(max-width:740px){.assembly-layout{grid-template-columns:1fr}.assembly-viewport{min-height:260px}}
+
+.workshop-portrait{margin:0 0 22px;box-shadow:0 14px 34px #121e4826}.workshop-portrait img{max-height:550px;object-fit:cover;object-position:50% 47%}
+@media(max-width:600px){.workshop-portrait img{max-height:none}}
