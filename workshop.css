@@ -42,3 +42,47 @@ footer{padding:8px 0 34px}
   .motion-action:hover{translate:0 -3px;box-shadow:0 8px 22px #2448db3b}
   @keyframes workshop-enter{from{opacity:.42;translate:0 10px}to{opacity:1;translate:0 0}}
 }
+
+.workshop-return{background:linear-gradient(145deg,#4366f4,#2036b2);color:white;border-color:#6c8bff}
+.workshop-return span{color:inherit}
+.workshop-photo{margin:16px 0 20px;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--paper)}
+.workshop-photo img{display:block;width:100%;height:auto}
+.workshop-photo figcaption{padding:10px 14px;color:var(--muted);font-size:.85rem}
+.component-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.component-list details{margin:0;padding:12px 15px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.component-list details[open]{grid-column:1/-1;border-color:var(--blue);box-shadow:0 8px 19px #2448db22}
+.component-list summary{min-height:36px;line-height:1.5}
+.component-list summary span{display:block;padding-inline-start:1em;color:var(--muted);font-size:.8rem;font-weight:500}
+.component-list p{max-width:72ch}
+@media(max-width:560px){
+  .component-list{grid-template-columns:1fr}
+  .component-list summary span{display:inline;padding-inline-start:.5em}
+}
+@media(prefers-reduced-motion:no-preference){
+  .component-list details[open] p{animation:workshop-enter .25s ease-out both}
+}
+
+.equipment-stage{position:relative}
+.equipment-pin{
+  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+  min-width:44px;min-height:44px;padding:5px 8px;border:2px solid #e1efff;border-radius:999px;
+  background:#112a73;color:#fff;font:700 clamp(.65rem,1.45vw,.85rem) system-ui;
+  box-shadow:0 0 0 4px #659bff55,0 5px 13px #0008;cursor:pointer;
+}
+.equipment-pin[hidden]{display:none}
+.equipment-pin:is(:hover,:focus-visible,[aria-pressed="true"]){background:#285af4;box-shadow:0 0 0 5px #8db8ff88,0 5px 13px #0009}
+.equipment-pin:focus-visible{outline:2px solid white;outline-offset:5px}
+.equipment-pin[data-part="part-rtx"]{--x:48%;--y:46%}
+.equipment-pin[data-part="part-ram"]{--x:42%;--y:85%}
+.equipment-pin[data-part="part-ssd"]{--x:61%;--y:79%}
+@media(prefers-reduced-motion:no-preference){
+  .equipment-pin{transition:scale .2s ease,box-shadow .2s ease}
+  .equipment-pin:is(:hover,:focus-visible){scale:1.1}
+}
+
+.equipment-pin[data-part="part-phones"]{--x:16%;--y:69%}
+.equipment-pin[data-part="part-laptops"]{--x:19%;--y:44%}
+.equipment-pin[data-part="part-tv"]{--x:21%;--y:23%}
+.equipment-pin[data-part="part-tools"]{--x:77%;--y:18%}
+.equipment-pin-secondary{background:#14394c}
+@media(max-width:430px){.equipment-pin{min-width:38px;min-height:38px;padding:3px;font-size:.62rem}}

@@ -10,7 +10,7 @@
 </head>
 <body class="workshop-page">
   <header class="workshop-header">
-    <a class="motion-action" href="./#electronics-workshop"><span aria-hidden="true">←</span> Selected work</a>
+    <a class="motion-action workshop-return" href="./#electronics-workshop"><span aria-hidden="true">←</span> Return to Selected Work</a>
     <a class="motion-action" href="./Davis-Etieno-Idorenyin-Resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
   </header>
   <main>
@@ -29,10 +29,59 @@
         </video>
       </figure>
       <nav class="workshop-jump" aria-label="Workshop sections">
+        <a class="motion-action" href="#components">Explore RAM, RTX &amp; SSD <span aria-hidden="true">↓</span></a>
         <a class="motion-action" href="#diagnostics">Laptop diagnostics <span aria-hidden="true">↓</span></a>
         <a class="motion-action" href="#assembly">PC assembly <span aria-hidden="true">↓</span></a>
         <a class="motion-action" href="#gadgets">Gadget advice <span aria-hidden="true">↓</span></a>
       </nav>
+    </section>
+        <section class="workshop-panel" id="components" aria-labelledby="component-title">
+      <h2 id="component-title">Gadgets, tools &amp; PC parts</h2>
+      <figure class="workshop-photo">
+        <div class="equipment-stage"><img width="1536" height="1024" src="./workshop-equipment.jpg" alt="Smartphones, laptops and a TV beside an open desktop PC, RAM and SSDs, and a laptop repair bench with screwdriver and multimeter" loading="lazy" decoding="async">
+          <button class="equipment-pin" type="button" data-part="part-rtx" aria-controls="part-rtx" aria-label="Inspect GeForce RTX graphics" aria-pressed="false" hidden>RTX</button>
+          <button class="equipment-pin" type="button" data-part="part-ram" aria-controls="part-ram" aria-label="Inspect RAM" aria-pressed="false" hidden>RAM</button>
+          <button class="equipment-pin" type="button" data-part="part-ssd" aria-controls="part-ssd" aria-label="Inspect SSD" aria-pressed="false" hidden>SSD</button>
+          <button class="equipment-pin equipment-pin-secondary" type="button" data-part="part-phones" aria-controls="part-phones" aria-label="Inspect iPhone and Galaxy" aria-pressed="false" hidden>Phones</button>
+          <button class="equipment-pin equipment-pin-secondary" type="button" data-part="part-laptops" aria-controls="part-laptops" aria-label="Inspect MacBooks and Windows laptops" aria-pressed="false" hidden>Laptops</button>
+          <button class="equipment-pin equipment-pin-secondary" type="button" data-part="part-tv" aria-controls="part-tv" aria-label="Inspect OLED and QLED" aria-pressed="false" hidden>TV</button>
+          <button class="equipment-pin equipment-pin-secondary" type="button" data-part="part-tools" aria-controls="part-tools" aria-label="Inspect Laptop repair tools" aria-pressed="false" hidden>Tools</button>
+        </div>
+        <figcaption>AI-generated workshop illustration. Select a marked component to inspect it.</figcaption>
+      </figure>
+      <div class="component-list" aria-label="Explore equipment and PC components">
+        <details id="part-ram" name="workshop-component">
+          <summary>RAM <span>Memory</span></summary>
+          <p><strong>Types:</strong> DDR4 and DDR5. Desktop DIMMs and laptop SO-DIMMs are different sizes. Some laptops use soldered memory.</p>
+          <p><strong>How to use it:</strong> Pick the memory generation and form factor your system supports. Fit a matched pair in the slots recommended by the motherboard manual, then confirm the full capacity appears in BIOS or UEFI.</p>
+        </details>
+        <details id="part-rtx" name="workshop-component">
+          <summary>GeForce RTX <span>Graphics</span></summary>
+          <p><strong>Types:</strong> RTX 20-, 30-, 40- and 50-series GPUs. Compare individual models by performance, VRAM, and power needs. Laptop GPUs are generally built in.</p>
+          <p><strong>How to use it:</strong> Check case clearance, the power supply rating and required connectors. Seat a desktop card in the primary PCIe x16 slot, secure its bracket, connect the required power cable and plug the monitor into the card.</p>
+        </details>
+        <details id="part-ssd" name="workshop-component">
+          <summary>SSD <span>Storage</span></summary>
+          <p><strong>Types:</strong> M.2 NVMe, M.2 SATA, and 2.5-inch SATA. M.2 is a form factor. An M.2 slot does not necessarily support both SATA and NVMe.</p>
+          <p><strong>How to use it:</strong> Check the slot protocol and drive length. Mount an M.2 drive in its supported slot or connect a 2.5-inch SATA drive to both data and power. Back up existing data before migration and confirm the new drive is detected before formatting it.</p>
+        </details>
+        <details id="part-phones" name="workshop-component">
+          <summary>Phones <span>iPhone and Galaxy</span></summary>
+          <p>Compare camera needs, battery life, storage and the apps or accessories the customer already uses.</p>
+        </details>
+        <details id="part-laptops" name="workshop-component">
+          <summary>Laptops <span>MacBooks and Windows laptops</span></summary>
+          <p>Start with software compatibility and workload, then compare RAM, storage, battery life, ports and portability.</p>
+        </details>
+        <details id="part-tv" name="workshop-component">
+          <summary>TV <span>OLED and QLED</span></summary>
+          <p>Compare room brightness, viewing angle, screen size and gaming inputs. OLED can turn individual pixels off, while QLED uses a quantum-dot LCD and a backlight.</p>
+        </details>
+        <details id="part-tools" name="workshop-component">
+          <summary>Tools <span>Laptop repair tools</span></summary>
+          <p>Use precision drivers that match the screws, a plastic spudger for supported clips, and a multimeter to check electrical readings when appropriate. Disconnect power before opening a device and follow its service guide.</p>
+        </details>
+      </div>
     </section>
     <section class="workshop-panel workshop-steps" id="diagnostics">
       <h2>Laptop diagnostics</h2>
@@ -56,7 +105,7 @@
     </section>
     <section class="workshop-panel" aria-labelledby="media-title">
       <h2 id="media-title">Media information</h2>
-      <p>The illustration and video were made for this portfolio. They depict a generic workshop process and do not document a particular customer device or repair.</p>
+      <p>The workshop visuals were made for this portfolio. The equipment image is AI-generated and depicts representative devices and tools.</p>
       <div class="table-scroll">
         <table>
           <caption>Workshop media files</caption>
@@ -64,12 +113,13 @@
           <tbody>
             <tr><td><a href="./workshop-poster.png">Workshop illustration</a></td><td>PNG · 960 × 540</td><td>Selected Work and video poster</td></tr>
             <tr><td><a href="./workshop-walkthrough.webm">Workshop walkthrough</a></td><td>WebM · 960 × 540 · silent</td><td>Illustrated diagnostics and assembly overview</td></tr>
+            <tr><td><a href="./workshop-equipment.jpg">Gadgets, tools &amp; PC parts</a></td><td>JPEG · AI-generated</td><td>Workshop equipment overview</td></tr>
           </tbody>
         </table>
       </div>
-      <details><summary>Provenance and file history</summary><p>Initial portfolio release. Both assets are original digital illustrations. No third-party photo or footage is included.</p></details>
+      <details><summary>Provenance and file history</summary><p>Initial portfolio release. The poster and clip were created for the initial release. The generated equipment image was added with the interactive component guide.</p></details>
     </section>
   </main>
-  <footer><a class="motion-action" href="./#electronics-workshop"><span aria-hidden="true">←</span> Back to Selected work</a></footer>
+  <footer><a class="motion-action workshop-return" href="./#electronics-workshop"><span aria-hidden="true">←</span> Return to Selected Work</a></footer>
 </body>
 </html>
