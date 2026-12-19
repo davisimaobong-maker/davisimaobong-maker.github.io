@@ -14,3 +14,4 @@ cp -r references dist/
 
 base64 -d board.b64 > dist/board.webp
 cp Davis-Etieno-Idorenyin-Resume.pdf dist/
+cp ../workshop.html ../workshop.css ../workshop.js ../workshop-poster.png ../workshop-walkthrough.webm dist/

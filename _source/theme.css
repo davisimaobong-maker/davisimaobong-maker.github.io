@@ -415,3 +415,23 @@ html[data-quiet=true] :is(.tile,.equipment i,.preview,.preview>*,.boardLink img,
   html:not([data-quiet="true"]) .workshop-details[open] ul{animation:portfolio-rise .32s ease-out both}
   @keyframes portfolio-rise{from{opacity:.4;translate:0 10px}to{opacity:1;translate:0 0}}
 }
+
+
+/* Workshop entry and homepage actions */
+.workshop-cta{display:inline-flex;align-items:center;gap:.6em;min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid var(--edge);background:linear-gradient(145deg,#486bf6,#192fae);color:white;text-decoration:none;font-weight:650;box-shadow:0 5px 16px #253db944}
+.workshop-cta span{display:inline-block}
+.heroActions a{position:relative;isolation:isolate}
+.heroActions a::after{
+  content:"";position:absolute;z-index:-1;inset:2px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 22%,color-mix(in srgb,#8cb2ff 32%,transparent) 48%,transparent 72%);
+  opacity:0;transform:translateX(-14%);
+}
+.heroActions a:focus-visible,.workshop-cta:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-quiet="true"]) .heroActions a{animation:portfolio-rise .42s ease-out both}
+  html:not([data-quiet="true"]) .heroActions a:nth-child(2){animation-delay:.09s}
+  html:not([data-quiet="true"]) :is(.heroActions a,.workshop-cta){transition:translate .22s ease,box-shadow .22s ease}
+  html:not([data-quiet="true"]) :is(.heroActions a,.workshop-cta):hover{translate:0 -3px;box-shadow:0 8px 22px #253db94d}
+  html:not([data-quiet="true"]) .heroActions a:is(:hover,:focus-visible)::after{animation:hero-sheen .55s ease-out}
+  @keyframes hero-sheen{0%{opacity:0;transform:translateX(-14%)}45%{opacity:1}100%{opacity:0;transform:translateX(14%)}}
+}
