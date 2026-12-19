@@ -37,22 +37,13 @@ header{padding-block:14px;box-shadow:none}body{background:#f6f6f0;font-family:Ar
 <section id="solar" class="project"><div><div class="eyebrow">SIWES · Renewable energy</div><h2>Solar PV &amp; battery supply</h2><p>During industrial training I worked with solar and inverter power supply systems. This conceptual model compares daily PV production with an assumed load.</p><p class="formula">120 W × 5 h ÷ 0.90 = 666.7 Wh/day</p><p>250 W PV, 75% PV-to-DC factor, 12.8 V / 100 Ah battery, 80% depth of discharge. Estimated required nominal capacity: 65.1 Ah.</p><p class="check"><strong>Verification:</strong> Four peak-sun-hours yield 750 Wh/day; three hours yield 562.5 Wh/day, below demand. This is not an installation specification or reliability guarantee.</p></div><div class="viz"><canvas id="sol" width="640" height="376" aria-label="Animated solar energy flow and energy budget"></canvas><div class="metrics"><span>PV yield<b id="yield">750 Wh</b></span><span>DC demand<b>667 Wh</b></span><span>Balance<b id="margin">+83 Wh</b></span></div><div class="controls"><label>Peak sun hours <input id="sun" type="range" min="0" max="8" step=".5" value="4"> <span id="sunval">4 h</span></label></div></div></section>
 <section id="am" class="project"><div><div class="eyebrow">2026 · Communications</div><h2>Amplitude modulation</h2><p>My communication principles research involved reviewing technical literature. This numerical reconstruction illustrates single-tone AM, its envelope and frequency spectrum.</p><p class="formula">s(t) = [1 + μ cos(2π·fₘt)] cos(2π·100t)</p><p>Carrier: 100 Hz; message: adjustable from 5 to 25 Hz. Adjust modulation index to see the envelope and sidebands change.</p><p class="check"><strong>Verification:</strong> At 10 Hz and μ = 0.6, the 90 Hz and 110 Hz sidebands each have amplitude 0.30; the 100 Hz carrier has amplitude 1.00. Bandwidth: 20 Hz.</p></div><div class="viz"><canvas id="wave" width="640" height="376" aria-label="Animated AM waveform and frequency spectrum"></canvas><div class="metrics"><span>Modulation index<b id="muval">0.60</b></span><span>Sideband amplitude<b id="side">0.30</b></span><span>Bandwidth<b id="bw">20 Hz</b></span></div><div class="controls"><label>Message frequency <input id="msg" type="range" min="5" max="25" value="10"> <span id="msgHz"></span></label><label>Modulation <input type="range" min="0" max="1" step=".05" value=".6" id="mu"></label></div></div></section>
 <section id="circuit" class="project"><div><div class="eyebrow">AI technical evaluation · Circuit analysis</div><h2>Circuit reference solution</h2><p>Drawing on my reported AI circuit-training experience, this independent example demonstrates reference calculations and engineering verification.</p><p class="formula">Rₚ = 12×4/(12+4) = 3 Ω<br>Rₜ = 6 + 3 = 9 Ω</p><p>Choose a source voltage to explore total current, parallel voltage and branch currents. Dots illustrate conventional current direction.</p><p class="check"><strong>Verification:</strong> KCL: branch currents sum to total current. KVL: series and parallel drops sum to source voltage. Power is conserved. This is not a confidential client task.</p></div><div class="viz"><canvas id="cir" width="640" height="376" aria-label="Series-parallel circuit with animated current flow"></canvas><div class="metrics"><span>Total current<b id="it">1.333 A</b></span><span>Parallel voltage<b id="vp">4.00 V</b></span><span>Source power<b id="power">16.00 W</b></span></div><div class="controls"><label>Source voltage <input id="volts" type="range" min="0" max="24" step="1" value="12"> <span id="vval">12 V</span></label></div></div></section><section id="experience"><h2>Education &amp; experience</h2><div class="timeline"><div><p class="eyebrow">2023 – present</p><h3>Nile University of Nigeria</h3><p>B.Eng. in Electrical and Electronics Engineering, in progress. I used MATLAB and Simulink to study pendulum motion and reviewed research papers on communication systems.</p></div><div><p class="eyebrow">June 2024 – September 2026</p><h3>Electrical and Electronics Engineering Intern</h3><p>During practical training at Nile University of Nigeria, I worked with solar panels, inverters and batteries to supply power. My training also covered electrical machines, welding and drilling.</p></div>
-<div>
-  <p class="eyebrow">Present</p>
-  <h3>Consumer Electronics Sales Associate · WINTHS</h3>
-  <ul>
-    <li>Advise customers on laptops, desktop PCs, smartphones and TVs based on their needs and budget.</li>
-    <li>Compare MacBooks with HP and other Windows laptops and explain how the differences affect everyday use.</li>
-    <li>Help customers choose hardware for desktop PC builds and compare TV technologies such as OLED and QLED.</li>
-  </ul>
-</div>
-<div data-experience="witz">
-  <p class="eyebrow">Witz Company</p>
+<div data-experience="winths">
+  <p class="eyebrow">Present · WINTHS</p>
   <h3>Senior Consumer Electronics Advisor</h3>
   <ul>
-    <li>Advised customers on Apple and Samsung products, including iPhone and Galaxy devices, plus TVs and laptops across brands. Compared features and recommended options based on everyday needs and budget.</li>
-    <li>Built custom desktop PCs with NVIDIA GeForce RTX 20-, 30-, 40- and 50-series graphics cards, and selected compatible RAM, SSDs and other components for each build.</li>
-    <li>Diagnosed and repaired laptop and PC issues, including startup, performance and hardware faults.</li>
+    <li>Advise customers on Apple and Samsung products, including iPhone and Galaxy devices, and compare MacBooks, Windows laptops and OLED and QLED TVs based on their needs and budget.</li>
+    <li>Build custom desktop PCs with NVIDIA GeForce RTX 20-, 30-, 40- and 50-series graphics cards, and select compatible RAM, SSDs and other components for each build.</li>
+    <li>Troubleshoot and repair laptop and PC issues, including startup, performance and hardware faults.</li>
   </ul>
   <details class="witz-workbench">
     <summary>Explore laptop repair and troubleshooting</summary>
@@ -68,7 +59,7 @@ header{padding-block:14px;box-shadow:none}body{background:#f6f6f0;font-family:Ar
     </div>
   </details>
 </div>
-</div></section><section id="skills" class="skills-section" aria-labelledby="skills-title"><h2 id="skills-title">Technical skills</h2><div class="skills-grid"><div class="skills-group"><h3>Engineering software &amp; simulation</h3><ul><li>MATLAB</li><li>Simulink</li><li>AutoCAD Electrical</li><li>Proteus</li><li>Python</li><li>Arduino IDE</li></ul></div><div class="skills-group"><h3>Electrical systems &amp; machines</h3><ul><li>Power systems</li><li>Transformers</li><li>Electric motors</li><li>Generators</li><li>Solar PV</li><li>Inverters and batteries</li></ul></div><div class="skills-group"><h3>Electronics &amp; control</h3><ul><li>Circuit analysis</li><li>AC/DC circuits</li><li>Sensors and relays</li><li>Automation</li><li>Embedded systems</li><li>Communication systems</li></ul></div><div class="skills-group"><h3>Testing &amp; technical evaluation</h3><ul><li>Electrical troubleshooting</li><li>Electrical testing</li><li>System modelling</li><li>Technical research</li><li>Technical writing</li><li>AI circuit evaluation</li></ul></div></div></section><section id="resume"><h2>Resume</h2><p>Davis Etieno · Electrical &amp; Electronics Engineering · Nile University of Nigeria</p><p>Practical training in solar power and electrical machines, Arduino electronics, circuit analysis and MATLAB modelling. Open to internships and engineering evaluation work.</p><button onclick="window.print()">Print resume / Save PDF</button></section><section id="contact"><h2>Get in touch</h2><p>I’m interested in electrical engineering internships, simulation work and technical evaluation for AI systems.</p><a href="https://www.linkedin.com/in/etieno-davis-a99066353/">LinkedIn ↗</a><a href="https://github.com/davisimaobong-maker">GitHub profile ↗</a><a class="download" href="Davis_Etieno_Interactive_Engineering_Portfolio.html" download="Davis_Etieno_Interactive_Engineering_Portfolio.html">Download interactive portfolio (.html)</a><a href="#top">Back to top ↑</a></section></main><footer>Davis Etieno · Electrical &amp; Electronics Engineering<br>Engineering studies: 2023–present · Selected projects: 2024–present<br>All interactive visuals are illustrative browser simulations.</footer>
+</div></section><section id="skills" class="skills-section" aria-labelledby="skills-title"><h2 id="skills-title">Technical skills</h2><div class="skills-grid"><div class="skills-group"><h3>Engineering software &amp; simulation</h3><ul><li>MATLAB</li><li>Simulink</li><li>AutoCAD Electrical</li><li>Proteus</li><li>Python</li><li>Arduino IDE</li></ul></div><div class="skills-group"><h3>Electrical systems &amp; machines</h3><ul><li>Power systems</li><li>Transformers</li><li>Electric motors</li><li>Generators</li><li>Solar PV</li><li>Inverters and batteries</li></ul></div><div class="skills-group"><h3>Electronics &amp; control</h3><ul><li>Circuit analysis</li><li>AC/DC circuits</li><li>Sensors and relays</li><li>Automation</li><li>Embedded systems</li><li>Communication systems</li></ul></div><div class="skills-group"><h3>Testing &amp; technical evaluation</h3><ul><li>Electrical troubleshooting</li><li>Electrical testing</li><li>System modelling</li><li>Technical research</li><li>Technical writing</li><li>AI circuit evaluation</li></ul></div></div></section><section id="resume"><h2>Resume</h2><p>Davis Etieno · Electrical &amp; Electronics Engineering · Nile University of Nigeria</p><p>Practical training in solar power and electrical machines, Arduino electronics, circuit analysis and MATLAB modelling. Open to internships and engineering evaluation work.</p><div class="resume-panel"><button class="portfolio-action" type="button" onclick="window.print()"><span class="action-icon" aria-hidden="true">▤</span><span class="action-label">Print resume / Save PDF</span></button></div></section><section id="contact"><h2>Get in touch</h2><p>I’m interested in electrical engineering internships, simulation work and technical evaluation for AI systems.</p><div class="contact-panel"><div class="contact-links"><a class="portfolio-action" href="https://www.linkedin.com/in/etieno-davis-a99066353/"><span class="action-icon" aria-hidden="true">in</span><span class="action-label">LinkedIn</span></a><a class="portfolio-action" href="https://github.com/davisimaobong-maker"><span class="action-icon" aria-hidden="true">↗</span><span class="action-label">GitHub profile</span></a><a class="download portfolio-action" href="Davis_Etieno_Interactive_Engineering_Portfolio.html" download="Davis_Etieno_Interactive_Engineering_Portfolio.html"><span class="action-icon" aria-hidden="true">↓</span><span class="action-label">Download portfolio (.html)</span></a></div></div><a href="#top">Back to top ↑</a></section></main><footer>Davis Etieno · Electrical &amp; Electronics Engineering<br>Engineering studies: 2023–present · Selected projects: 2024–present<br>All interactive visuals are illustrative browser simulations.</footer>
 <script>
 const $=x=>document.getElementById(x), C={fg:'#26322b',mut:'#525d55',a:'#315b46',g:'#8d4939',grid:'#adb9ad',bg:'#f7f8f4'};let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,prun=true,t=0,pt=0,motionEnd=-10,auto=true,last=performance.now();const ctx=id=>$(id).getContext('2d');function clear(c){c.fillStyle=C.bg;c.fillRect(0,0,640,376)}function line(c,x,y,X,Y,col=C.a,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}function circle(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}function txt(c,s,x,y,col=C.fg,size=17,align='left'){c.fillStyle=col;c.font=size+'px system-ui';c.textAlign=align;c.fillText(s,x,y)}function box(c,x,y,w,h,label,color=C.grid){c.strokeStyle=color;c.lineWidth=2;c.strokeRect(x,y,w,h);txt(c,label,x+w/2,y+h/2+6,C.fg,15,'center')}function path(c,points,col=C.a,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()}function dots(c,x,y,X,Y,phase){for(let k=0;k<4;k++){let f=(phase+k/4)%1;circle(c,x+(X-x)*f,y+(Y-y)*f,4,C.a)}}
 let L=1,arr=[];function model(){L=+$('length').value;arr=[];let a=Math.PI/9,v=0,h=.005;for(let i=0;i<=4000;i++){arr.push(a);let f=(a,v)=>-.12*v-9.81/L*Math.sin(a);let k1=v,j1=f(a,v),k2=v+j1*h/2,j2=f(a+k1*h/2,v+j1*h/2),k3=v+j2*h/2,j3=f(a+k2*h/2,v+j2*h/2),k4=v+j3*h,j4=f(a+k3*h,v+j3*h);a+=h*(k1+2*k2+2*k3+k4)/6;v+=h*(j1+2*j2+2*j3+j4)/6}$('len').textContent=L.toFixed(1)+' m';$('period').textContent=(2*Math.PI*Math.sqrt(L/9.81)).toFixed(2)+' s'}model();$('length').oninput=()=>{pt=0;model()};$('reset').onclick=()=>pt=0;$('pplay').onclick=()=>{prun=!prun;$('pplay').textContent=prun?'Pause':'Play'};$('global').onclick=()=>{running=!running;globalLabel()};function globalLabel(){$('global').textContent=running?'Pause animations':'Play animations';$('global').setAttribute('aria-pressed',!running)}globalLabel();$('trigger').onclick=()=>{motionEnd=t+1.4;auto=false;$('auto').textContent='Auto demo: off';draw()};$('auto').onclick=()=>{auto=!auto;$('auto').textContent='Auto demo: '+(auto?'on':'off')};
@@ -166,17 +157,27 @@ document.addEventListener('click',()=>{draw();wake()})
     const next = document.createElement('button');
     const progress = document.createElement('output');
     progress.setAttribute('aria-live', 'polite');
-    for (const [button, text, symbol] of [[previous, 'Previous', '←'], [next, 'Next', '→']]) {
+    for (const [button, text] of [[previous, 'Previous'], [next, 'Next']]) {
       button.type = 'button';
-      button.textContent = symbol;
       button.setAttribute('aria-label', text + ' ' + label + ' card');
       button.setAttribute('aria-controls', track.id);
     }
-    controls.append(previous, progress, next);
+    const picker = sectionId === 'skills' ? document.createElement('select') : null;
+    if (picker) {
+      picker.className = 'deck-picker';
+      picker.setAttribute('aria-label', 'Select a skill group');
+      picker.addEventListener('change', () => {
+        active = Number(picker.value);
+        update(1);
+      });
+      controls.append(previous, picker, progress, next);
+    } else {
+      controls.append(previous, progress, next);
+    }
     deck.append(controls);
 
     let active = 0;
-    function update() {
+    function update(direction = 0) {
       const cards = [...track.children];
       active = (active + cards.length) % cards.length;
       const before = (active + cards.length - 1) % cards.length;
@@ -186,11 +187,28 @@ document.addEventListener('click',()=>{draw();wake()})
         card.dataset.deckPosition = selected ? 'active' : index === before ? 'before' : index === after ? 'after' : 'hidden';
         card.inert = !selected;
       });
+      if (picker) {
+        const labels = cards.map(card => card.querySelector('h3').textContent);
+        if (labels.some((label, index) => picker.options[index]?.text !== label) ||
+            labels.length !== picker.options.length) {
+          picker.replaceChildren(...labels.map((label, index) => new Option(label, index)));
+        }
+        picker.value = String(active);
+      }
       progress.value = (active + 1) + ' / ' + cards.length;
+      if (picker && direction && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          document.documentElement.dataset.quiet !== 'true') {
+        cards[active].getAnimations().filter(animation => animation.id === 'skill-slide').forEach(animation => animation.cancel());
+        const animation = cards[active].animate(
+          [{ translate: (direction * 14) + 'px 0' }, { translate: '0 0' }],
+          { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }
+        );
+        animation.id = 'skill-slide';
+      }
     }
-    previous.addEventListener('click', () => { active--; update(); });
-    next.addEventListener('click', () => { active++; update(); });
-    new MutationObserver(update).observe(track, { childList: true });
+    previous.addEventListener('click', () => { active--; update(-1); });
+    next.addEventListener('click', () => { active++; update(1); });
+    new MutationObserver(() => update()).observe(track, { childList: true });
     update();
   }
 
