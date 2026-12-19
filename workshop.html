@@ -75,44 +75,57 @@
       <div class="component-list" aria-label="Explore equipment and PC components">
         <details id="part-ram" name="workshop-component">
           <summary>RAM <span>Memory</span></summary>
+          <figure class="component-closeup"><img src="./workshop-equipment.jpg" alt="Desktop RAM modules" width="1536" height="1024" loading="lazy" decoding="async"></figure>
           <p><strong>Types:</strong> DDR4 and DDR5. Desktop DIMMs and laptop SO-DIMMs are different sizes. Some laptops use soldered memory.</p>
           <p><strong>How to use it:</strong> Pick the memory generation and form factor your system supports. Fit a matched pair in the slots recommended by the motherboard manual, then confirm the full capacity appears in BIOS or UEFI.</p>
         </details>
         <details id="part-rtx" name="workshop-component">
           <summary>GeForce RTX <span>Graphics</span></summary>
+          <figure class="component-closeup"><img src="./workshop-equipment.jpg" alt="Triple-fan desktop graphics card fitted in a PC case" width="1536" height="1024" loading="lazy" decoding="async"></figure>
           <p><strong>Types:</strong> RTX 20-, 30-, 40- and 50-series GPUs. Compare individual models by performance, VRAM, and power needs. Laptop GPUs are generally built in.</p>
           <p><strong>How to use it:</strong> Check case clearance, the power supply rating and required connectors. Seat a desktop card in the primary PCIe x16 slot, secure its bracket, connect the required power cable and plug the monitor into the card.</p>
         </details>
         <details id="part-ssd" name="workshop-component">
           <summary>SSD <span>Storage</span></summary>
+          <figure class="component-closeup"><img src="./workshop-equipment.jpg" alt="M.2 solid-state drive" width="1536" height="1024" loading="lazy" decoding="async"></figure>
           <p><strong>Types:</strong> M.2 NVMe, M.2 SATA, and 2.5-inch SATA. M.2 is a form factor. An M.2 slot does not necessarily support both SATA and NVMe.</p>
           <p><strong>How to use it:</strong> Check the slot protocol and drive length. Mount an M.2 drive in its supported slot or connect a 2.5-inch SATA drive to both data and power. Back up existing data before migration and confirm the new drive is detected before formatting it.</p>
         </details>
         <details id="part-phones" name="workshop-component">
           <summary>Phones <span>iPhone and Galaxy</span></summary>
+          <figure class="component-closeup"><img src="./workshop-equipment.jpg" alt="Two smartphones with contrasting camera layouts" width="1536" height="1024" loading="lazy" decoding="async"></figure>
           <p>Compare camera needs, battery life, storage and the apps or accessories the customer already uses.</p>
         </details>
         <details id="part-laptops" name="workshop-component">
           <summary>Laptops <span>MacBooks and Windows laptops</span></summary>
+          <figure class="component-closeup"><img src="./workshop-equipment.jpg" alt="Two open laptops" width="1536" height="1024" loading="lazy" decoding="async"></figure>
           <p>Start with software compatibility and workload, then compare RAM, storage, battery life, ports and portability.</p>
         </details>
         <details id="part-tv" name="workshop-component">
           <summary>TV <span>OLED and QLED</span></summary>
+          <figure class="component-closeup"><img src="./workshop-equipment.jpg" alt="Thin television showing a blue image" width="1536" height="1024" loading="lazy" decoding="async"></figure>
           <p>Compare room brightness, viewing angle, screen size and gaming inputs. OLED can turn individual pixels off, while QLED uses a quantum-dot LCD and a backlight.</p>
         </details>
         <details id="part-tools" name="workshop-component">
           <summary>Tools <span>Laptop repair tools</span></summary>
+          <figure class="component-closeup"><img src="./workshop-equipment.jpg" alt="Laptop repair tools and an open laptop" width="1536" height="1024" loading="lazy" decoding="async"></figure>
           <p>Use precision drivers that match the screws, a plastic spudger for supported clips, and a multimeter to check electrical readings when appropriate. Disconnect power before opening a device and follow its service guide.</p>
         </details>
       </div>
     </section>
     <section class="workshop-panel assembly-inspector" id="exploded-assembly" aria-labelledby="assembly-inspector-title" hidden>
       <h2 id="assembly-inspector-title">Exploded assembly inspector</h2>
-      <p>Choose a device, spread its layers apart, and select a part to see how it fits. These are conceptual 3D models. Actual layouts and assembly order vary by model.</p>
+      <p>Choose a device, spread its layers apart, and select a part to see how it fits. Phone layers include realistic component close-ups. Actual layouts and assembly order vary by model.</p>
       <label class="assembly-device-label">Device <select id="assembly-device"></select></label>
       <div class="assembly-layout">
+        <div class="assembly-visual">
         <div class="assembly-viewport">
           <div class="assembly-model" aria-hidden="true"></div>
+        </div>
+        <div class="part-photo-viewport" hidden>
+          <div class="part-photo" role="img"></div>
+          <span class="part-photo-label" aria-hidden="true"></span>
+        </div>
         </div>
         <div class="assembly-sidebar">
           <label class="assembly-slider">Layer spacing <input id="assembly-spacing" type="range" min="0" max="100" value="72"><output for="assembly-spacing">72%</output></label>
@@ -159,6 +172,7 @@
             <tr><td><a href="./workshop-poster.png">Workshop illustration</a></td><td>PNG · 960 × 540</td><td>Selected Work card illustration</td></tr>
             <tr><td><a href="./workshop-equipment.jpg">Gadgets, tools &amp; PC parts</a></td><td>JPEG · Illustration</td><td>Workshop equipment overview</td></tr>
             <tr><td><a href="./workshop-portrait.jpg">Repair-bench portrait</a></td><td>JPEG · Illustration</td><td>Illustrated workshop introduction</td></tr>
+            <tr><td><a href="./workshop-phone-apple.jpg">iPhone-style teardown</a> · <a href="./workshop-phone-galaxy.jpg">Galaxy-style teardown</a></td><td>JPEG · Component illustrations</td><td>Phone assembly inspector</td></tr>
           </tbody>
         </table>
       </div>

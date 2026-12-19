@@ -178,6 +178,14 @@ if (assembly) {
   const device = assembly.querySelector('#assembly-device');
   const spacing = assembly.querySelector('#assembly-spacing');
   const model = assembly.querySelector('.assembly-model');
+  const photoViewport = assembly.querySelector('.part-photo-viewport');
+  const photo = assembly.querySelector('.part-photo');
+  const photoLabel = assembly.querySelector('.part-photo-label');
+  const phonePhotos = {
+    'iPhone-style phone': {file: 'workshop-phone-apple.jpg', ratio: 2.25},
+    'Samsung Galaxy-style phone': {file: 'workshop-phone-galaxy.jpg', ratio: 2.25}
+  };
+  let photoMotion;
   const parts = assembly.querySelector('.assembly-parts');
   const description = assembly.querySelector('.assembly-description');
   const stepCount = assembly.querySelector('.assembly-count');
@@ -195,6 +203,24 @@ if (assembly) {
     description.querySelector('h3').textContent = deviceParts[selected][0];
     description.querySelector('p').textContent = deviceParts[selected][2];
     stepCount.value = (selected + 1) + ' / ' + deviceParts.length;
+    const source = phonePhotos[device.value];
+    photoViewport.hidden = !source;
+    if (source) {
+      const label = deviceParts[selected][0];
+      photo.style.backgroundImage = 'url("./' + source.file + '")';
+      photo.style.setProperty('--tile-ratio', source.ratio);
+      photo.style.setProperty('--tile-x', selected % 2 === 0 ? '0%' : '100%');
+      photo.style.setProperty('--tile-y', Math.floor(selected / 2) * 50 + '%');
+      photo.setAttribute('aria-label', label + ' component illustration');
+      photoLabel.textContent = label;
+      photoMotion?.cancel();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        photoMotion = photo.animate(
+          [{opacity:.5,transform:'translateX(10px) scale(.985)'},{opacity:1,transform:'none'}],
+          {duration:245,easing:'cubic-bezier(.2,.8,.2,1)'}
+        );
+      }
+    }
   }
   function setSpacing() {
     model.style.setProperty('--spacing', Number(spacing.value) / 100);
@@ -203,13 +229,19 @@ if (assembly) {
   function loadDevice() {
     deviceParts = devices[device.value];
     model.dataset.shape = device.value.includes('phone') ? 'phone' : device.value.includes('desktop') ? 'desktop' : 'laptop';
-    layers = deviceParts.map(([label, kind], i) => {
+    const source = phonePhotos[device.value];
+    model.toggleAttribute('data-photographic', Boolean(source));
+    layers = deviceParts.map(([, kind], i) => {
       const layer = document.createElement('div');
       layer.className = 'assembly-layer';
       layer.dataset.kind = kind;
       layer.style.setProperty('--layer', i);
       const surface = document.createElement('span');
       surface.className = 'assembly-surface';
+      if (source) {
+        surface.style.backgroundImage = 'url("./' + source.file + '")';
+        surface.style.backgroundPosition = (i % 2 ? '100%' : '0%') + ' ' + Math.floor(i / 2) * 50 + '%';
+      }
       layer.append(surface);
       return layer;
     });

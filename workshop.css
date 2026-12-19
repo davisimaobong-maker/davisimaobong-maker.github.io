@@ -127,3 +127,26 @@ footer{padding:8px 0 34px}
 .diagnostics-photos h3{margin:8px 12px 0;font-size:1rem}
 .diagnostics-photos li p{margin:6px 12px 14px;font-size:.92rem}
 @media(max-width:740px){.diagnostics-photos{grid-template-columns:1fr}}
+
+
+/* Photographic close-ups for the component cards */
+.component-closeup{position:relative;overflow:hidden;aspect-ratio:2.1;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:#101a32}
+.component-closeup img{position:absolute;display:block;max-width:none;width:var(--image-width);height:auto;left:var(--image-left);top:var(--image-top)}
+#part-ram{--image-width:480%;--image-left:-161%;--image-top:-479%}
+#part-rtx{--image-width:410%;--image-left:-151%;--image-top:-221%}
+#part-ssd{--image-width:700%;--image-left:-365%;--image-top:-744%}
+#part-phones{--image-width:380%;--image-left:-14%;--image-top:-320%}
+#part-laptops{--image-width:320%;--image-left:-2%;--image-top:-160%}
+#part-tv{--image-width:370%;--image-left:-34%;--image-top:-42%}
+#part-tools{--image-width:385%;--image-left:-269%;--image-top:-326%}
+.part-photo-viewport{position:relative;overflow:hidden;min-height:0;aspect-ratio:1.5;border:1px solid #5473ab;border-radius:18px;background:#0c152c;display:grid;align-items:center}
+.part-photo-viewport[hidden],.assembly-viewport[hidden]{display:none}
+.part-photo{width:100%;aspect-ratio:var(--tile-ratio,2.25);background-repeat:no-repeat;background-size:200% 300%;background-position:var(--tile-x,0%) var(--tile-y,0%)}
+.part-photo-label{position:absolute;bottom:7px;left:8px;max-width:calc(100% - 16px);padding:4px 8px;border-radius:8px;background:#061022dd;color:#e5edff;font-size:.78rem}
+@media(max-width:740px){.part-photo-viewport{aspect-ratio:1.42}}
+
+.assembly-visual{display:grid;gap:10px;min-width:0}.assembly-visual:has(.part-photo-viewport:not([hidden])) .assembly-viewport{min-height:240px;aspect-ratio:1.6}
+
+.assembly-model[data-photographic]{width:56%;height:auto;aspect-ratio:2.25}
+.assembly-model[data-photographic] .assembly-layer{inset:0;background:#0b152a;border:1px solid #6485ab;border-radius:8px}
+.assembly-model[data-photographic] .assembly-surface{display:block;position:absolute;inset:0;background-repeat:no-repeat;background-size:200% 300%;border:0;border-radius:inherit;box-shadow:none}
