@@ -403,7 +403,7 @@ html[data-quiet=true] :is(.tile,.equipment i,.preview,.preview>*,.boardLink img,
   .route{gap:8px}
 }
 @media(prefers-reduced-motion:no-preference){
-  html:not([data-quiet="true"]) :is(.workshop-feature,.contact-panel,.resume-panel,.route,.selected .tools,.selected .lab555,.selected .log,.selected .walk){
+  html:not([data-quiet="true"]) :is(.workshop-feature,.contact-panel,.resume-panel,.route,.selected .tools,.selected .log,.selected .walk){
     animation:portfolio-rise .4s cubic-bezier(.2,.8,.2,1) both;
   }
   html:not([data-quiet="true"]) :is(.route a,.tools button,.lab555 button:not(.hot),.path button,.labcheck button,#timer .log summary,.portfolio-action,.workshop-details summary){
@@ -437,3 +437,4 @@ html[data-quiet=true] :is(.tile,.equipment i,.preview,.preview>*,.boardLink img,
 }
 
 .lab555 .circuitView button.hot,.lab555 .circuitView button.hot:hover{translate:-50% -50%;transition:none;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){html:not([data-quiet="true"]) .selected .lab555{animation:timer-appear .28s ease-out both}@keyframes timer-appear{from{opacity:.65}to{opacity:1}}}
