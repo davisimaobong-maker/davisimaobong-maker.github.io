@@ -23,8 +23,6 @@ h2{font-size:clamp(1.8rem,4vw,3.25rem);margin:0 0 .4em}
 .workshop-panel p,.workshop-steps li{color:var(--muted)}
 .workshop-steps li+li{margin-top:.7em}
 .workshop-steps ol{padding-inline-start:1.25em}
-.workshop-film{margin:20px 0;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:#101a32}
-.workshop-film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .workshop-jump{display:flex;flex-wrap:wrap;gap:10px}
 .motion-action{display:inline-flex;align-items:center;gap:.65em;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-weight:650;text-decoration:none;box-shadow:0 4px 12px #1426711a;line-height:1.35}
 .motion-action span{color:var(--blue)}
@@ -119,3 +117,13 @@ footer{padding:8px 0 34px}
 
 .workshop-portrait{margin:0 0 22px;box-shadow:0 14px 34px #121e4826}.workshop-portrait img{max-height:550px;object-fit:cover;object-position:50% 47%}
 @media(max-width:600px){.workshop-portrait img{max-height:none}}
+
+
+.diagnostics-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;margin:20px 0;list-style:none}
+.diagnostics-photos li{min-width:0;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--panel)}
+.diagnostics-photos figure{margin:0}
+.diagnostics-photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#101a32}
+.diagnostics-photos figcaption{padding:8px 12px;color:var(--muted);font-size:.78rem}
+.diagnostics-photos h3{margin:8px 12px 0;font-size:1rem}
+.diagnostics-photos li p{margin:6px 12px 14px;font-size:.92rem}
+@media(max-width:740px){.diagnostics-photos{grid-template-columns:1fr}}
