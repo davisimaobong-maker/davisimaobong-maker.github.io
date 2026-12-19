@@ -299,3 +299,18 @@ html[data-quiet=true] :is(.tile,.equipment i,.preview,.preview>*,.boardLink img,
   .deck-track > [data-deck-position]{display:block;position:static;width:auto;margin-bottom:12px;opacity:1;transform:none;filter:none;box-shadow:none}
   .deck-nav{display:none}
 }
+
+/* Witz experience workbench */
+.witz-workbench{margin-top:20px;padding-top:14px;border-top:1px solid var(--edge)}
+.witz-workbench summary{cursor:pointer;color:var(--accent);font-weight:650;line-height:1.45}
+.witz-workbench summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.witz-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.witz-photos figure{margin:0;min-width:0;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--surface)}
+.witz-photos img{display:block;width:100%;height:auto;aspect-ratio:1.25;object-fit:cover}
+.witz-photos figcaption{padding:9px 11px;color:var(--ink);font-size:.78em;line-height:1.4}
+@media(max-width:520px){.witz-photos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-quiet="true"]) [data-experience="witz"][data-deck-position="active"],
+  html:not([data-quiet="true"]) .witz-workbench[open] .witz-photos{animation:witz-reveal .32s ease-out both}
+  @keyframes witz-reveal{from{opacity:.25;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+}

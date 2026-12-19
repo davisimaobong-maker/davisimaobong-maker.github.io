@@ -712,6 +712,21 @@ dialog.skillSheet{width:min(94vw,520px);padding:clamp(15px,4vw,26px);max-height:
   .deck-track > [data-deck-position]{display:block;position:static;width:auto;margin-bottom:12px;opacity:1;transform:none;filter:none;box-shadow:none}
   .deck-nav{display:none}
 }
+
+/* Witz experience workbench */
+.witz-workbench{margin-top:20px;padding-top:14px;border-top:1px solid var(--edge)}
+.witz-workbench summary{cursor:pointer;color:var(--accent);font-weight:650;line-height:1.45}
+.witz-workbench summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.witz-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.witz-photos figure{margin:0;min-width:0;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--surface)}
+.witz-photos img{display:block;width:100%;height:auto;aspect-ratio:1.25;object-fit:cover}
+.witz-photos figcaption{padding:9px 11px;color:var(--ink);font-size:.78em;line-height:1.4}
+@media(max-width:520px){.witz-photos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-quiet="true"]) [data-experience="witz"][data-deck-position="active"],
+  html:not([data-quiet="true"]) .witz-workbench[open] .witz-photos{animation:witz-reveal .32s ease-out both}
+  @keyframes witz-reveal{from{opacity:.25;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+}
 </style><link rel="modulepreload" href="./portfolio.js"></head><body id="top"><script>
 (()=>{
  const ids=['timer','arduino','motor','transformer','pendulum','motion','generator','solar','am','circuit']
@@ -1010,6 +1025,28 @@ document.addEventListener('DOMContentLoaded',()=>{
     <li>Compare MacBooks with HP and other Windows laptops and explain how the differences affect everyday use.</li>
     <li>Help customers choose hardware for desktop PC builds and compare TV technologies such as OLED and QLED.</li>
   </ul>
+</div>
+<div data-experience="witz">
+  <p class="eyebrow">Witz Company</p>
+  <h3>Senior Consumer Electronics Advisor</h3>
+  <ul>
+    <li>Advised customers on Apple and Samsung products, including iPhone and Galaxy devices, plus TVs and laptops across brands. Compared features and recommended options based on everyday needs and budget.</li>
+    <li>Built custom desktop PCs with NVIDIA GeForce RTX 20-, 30-, 40- and 50-series graphics cards, and selected compatible RAM, SSDs and other components for each build.</li>
+    <li>Diagnosed and repaired laptop and PC issues, including startup, performance and hardware faults.</li>
+  </ul>
+  <details class="witz-workbench">
+    <summary>Explore laptop repair and troubleshooting</summary>
+    <div class="witz-photos">
+      <figure>
+        <img src="./references/witz-laptop-repair.jpg" alt="Technician working on an open laptop motherboard" width="500" height="667" loading="lazy" decoding="async">
+        <figcaption>Reference photo · Laptop board repair<br><a href="https://commons.wikimedia.org/wiki/File:A_technical_laptop_repairer.jpg">Amanfu89</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+      </figure>
+      <figure>
+        <img src="./references/witz-macbook-teardown.jpg" alt="Open MacBook Pro showing its battery, fans and internal board" width="500" height="349" loading="lazy" decoding="async">
+        <figcaption>Reference photo · MacBook Pro teardown<br><a href="https://commons.wikimedia.org/wiki/File:Teardown_of_MacBook_Pro_16_inch_laptop.jpg">Netha Hussain</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></figcaption>
+      </figure>
+    </div>
+  </details>
 </div>
 </div></section><section class="project" id="arduino"><div><div class="eyebrow">Interactive model · arduino</div><h2>Arduino sensor input</h2><p>I worked with Arduino boards, sensors and relays in electronics practicals. This example shows how a controller can turn an analogue reading into an on/off decision.</p><p class="check">A 10-bit converter uses a 5 V reference here. The output turns on at a reading of 512.</p><details class="labcheck"><summary>Model test · Find the switching point</summary><p>At 2.4 V the converter gives 491 counts. At 2.5 V it reaches 512 and the output switches on. The decision depends on the digital count.</p><button type="button" data-control="arduinoDial">2.4 V</button><button type="button" data-control="arduinoDial">2.5 V</button><output aria-live="polite"></output></details></div><div class="viz"><canvas width="640" height="376" id="arduinoView" aria-label="Arduino sensor input diagram"></canvas><div class="metrics"><span>Input voltage<b id="arduinoIn">3 V</b></span><span>Model output<b id="arduinoOut"></b></span></div><label>Input voltage <input type="range" id="arduinoDial" min="0" max="5" step="0.1" value="3"></label></div></section><section class="project" id="motor"><div><div class="eyebrow">Interactive model · motor</div><h2>Induction motor</h2><p>Working with motors introduced me to the difference between the rotating magnetic field and rotor speed. Change the supply frequency to compare them.</p><p class="check">Four poles and 4% assumed slip. Synchronous speed = 120 × frequency ÷ poles. Rotation is slowed for viewing.</p><details class="labcheck"><summary>Model test · Measure the speed gap</summary><p>At 50 Hz the field rotates at 1,500 rpm and the rotor at 1,440 rpm. At 60 Hz the gap grows from 60 to 72 rpm even though slip stays at 4%.</p><button type="button" data-control="motorDial">50 Hz</button><button type="button" data-control="motorDial">60 Hz</button><output aria-live="polite"></output></details></div><div class="viz"><canvas width="640" height="376" id="motorView" aria-label="Induction motor diagram"></canvas><div class="metrics"><span>Supply frequency<b id="motorIn">50 Hz</b></span><span>Model output<b id="motorOut"></b></span></div><label>Supply frequency <input type="range" id="motorDial" min="10" max="60" step="1" value="50"></label></div></section><section class="project" id="transformer"><div><div class="eyebrow">Interactive model · transformer</div><h2>Transformer turns ratio</h2><p>I studied how winding ratios affect voltage and how losses affect efficiency. This ideal model isolates the effect of the secondary winding.</p><p class="check">Primary winding of 100 turns at 12 V AC. Secondary voltage = 12 × secondary turns ÷ 100. Winding symbols are schematic.</p><details class="labcheck"><summary>Model test · Reverse the voltage ratio</summary><p>With 100 turns on the primary, 50 secondary turns halve the 12 V input to 6 V. Switching to 200 turns doubles the input to 24 V.</p><button type="button" data-control="transformerDial">50 turns</button><button type="button" data-control="transformerDial">200 turns</button><output aria-live="polite"></output></details></div><div class="viz"><canvas width="640" height="376" id="transformerView" aria-label="Transformer turns ratio diagram"></canvas><div class="metrics"><span>Secondary turns<b id="transformerIn">50 turns</b></span><span>Model output<b id="transformerOut"></b></span></div><label>Secondary turns <input type="range" id="transformerDial" min="20" max="200" step="10" value="50"></label></div></section><section id="pendulum" class="project"><div><div class="eyebrow">2026 · Dynamic systems</div><h2>Pendulum dynamics</h2><p>I completed a MATLAB/Simulink pendulum exercise. This browser reconstruction demonstrates damped nonlinear motion over a 20-second simulation.</p><p class="formula">θ″ = −0.12 θ′ − (9.81/L) sin θ</p><p>Initial angle: 20°, initial velocity: zero. Length is adjustable; gravity is 9.81 m/s².</p><p class="check"><strong>Verification:</strong> For small angles with zero damping, the ideal period is 2π√(L/g). The decaying envelope demonstrates dissipative damping.</p><details class="labcheck"><summary>Model test · Compare two lengths</summary><p>Increasing the length from 0.5 m to 2 m doubles the ideal period from about 1.42 s to 2.84 s. The period depends on the square root of length.</p><button type="button" data-control="length">0.5 m</button><button type="button" data-control="length">2 m</button><output aria-live="polite"></output></details></div><div class="viz"><canvas id="pend" width="640" height="376" aria-label="Pendulum and angle versus time plot"></canvas><div class="metrics"><span>Time<b id="ptime">0.0 s</b></span><span>Angle<b id="angle">20°</b></span><span>Ideal period<b id="period">2.01 s</b></span></div><div class="controls"><button id="pplay">Pause</button><button id="reset" class="secondary">Reset</button><label>Length <input id="length" type="range" min=".5" max="2" step=".1" value="1"><span id="len">1.0 m</span></label></div></div></section>
 <section id="motion" class="project"><div><div class="eyebrow">2025 · Embedded control</div><h2>Motion-sensing lighting</h2><p>My motion-controlled lighting project received grade A (self-reported). The reconstructed low-voltage indicator switches OFF when movement is detected, then turns ON after three seconds without motion.</p><p class="formula">Motion detected → light OFF<br>No motion for 3 s → light ON</p><p class="check"><strong>Verification:</strong> Trigger movement, observe the immediate OFF state, and wait three seconds after the illustrative input clears. This is a digital logic model, not mains wiring.</p><details class="labcheck"><summary>Model test · Check the inverted logic</summary><p>Simulate movement. The light should go off immediately and return three seconds after the sensor clears. This checks the delayed return separately from the initial response. Run the animation to see the delay.</p><button type="button" data-control="trigger">Simulate movement</button><output aria-live="polite"></output></details></div><div class="viz"><canvas id="mot" width="640" height="376" aria-label="Motion sensor, controller and light indicator"></canvas><div class="metrics"><span>Sensor<b id="sensor">Clear</b></span><span>Light<b id="light">ON</b></span></div><div class="controls"><button id="trigger">Simulate movement</button><button class="secondary" id="auto">Auto demo: on</button></div></div></section>
